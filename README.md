@@ -9,7 +9,7 @@ Built with **Next.js (App Router, TypeScript, Tailwind CSS)** in a strict **Yell
 
 ## Environment Setup (Supabase + Convex)
 All real `.env` files are gitignored (`.gitignore` blocks `.env*` while keeping `.env.example`):
-1. Fill in `.env.local` (see `.env.example`) with **both** your Supabase and Convex credentials.
+1. Fill in `.env` (see `.env.example`) with **both** your Supabase and Convex credentials.
 2. Run `supabase/schema.sql` in your Supabase SQL Editor to create all tables and Row-Level Security (RLS) policies.
 3. Run `npx convex dev` to generate `convex/_generated/*` and sync `convex/schema.ts`.
 
