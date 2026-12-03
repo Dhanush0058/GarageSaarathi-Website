@@ -8,12 +8,10 @@ Built with **Next.js (App Router, TypeScript, Tailwind CSS)** in a strict **Yell
 - `/platform` — Z9 Automotive Workshop Console (Digital Job Cards, Spare Parts Inventory, GST Billing & CA Exports, WhatsApp Alerts)
 
 ## Environment Setup (Supabase + Convex)
-All real `.env` files are gitignored (`.gitignore` blocks `.env*` while keeping `*.example` templates):
-1. Fill in `.env.supabase` (from `.env.supabase.example`) with your Supabase URL, Anon Key, and Service Role Key.
-2. Fill in `.env.convex` (from `.env.convex.example`) with your Convex Deployment and URL.
-3. Merge both into `.env.local` (see `.env.example`) for Next.js runtime.
-4. Run `supabase/schema.sql` in your Supabase SQL Editor to create all tables and Row-Level Security (RLS) policies.
-5. Run `npx convex dev` to generate `convex/_generated/*` and sync `convex/schema.ts`.
+All real `.env` files are gitignored (`.gitignore` blocks `.env*` while keeping `.env.example`):
+1. Fill in `.env.local` (see `.env.example`) with **both** your Supabase and Convex credentials.
+2. Run `supabase/schema.sql` in your Supabase SQL Editor to create all tables and Row-Level Security (RLS) policies.
+3. Run `npx convex dev` to generate `convex/_generated/*` and sync `convex/schema.ts`.
 
 ## Security Controls
 - Strict HTTP Security Headers in `next.config.ts` (`CSP`, `HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`).
