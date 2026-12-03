@@ -30,28 +30,41 @@ export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       {faqs.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
           <div
             key={item.q}
-            className="rounded-xl border-2 border-yellow-300 bg-white transition"
+            className={`rounded-2xl border bg-white transition-all duration-150 ${
+              isOpen
+                ? "border-yellow-400 shadow-sm"
+                : "border-yellow-300/90 hover:border-yellow-400"
+            }`}
           >
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between px-5 py-4 text-left"
+              aria-expanded={isOpen}
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
             >
-              <span className="text-base font-bold text-black">{item.q}</span>
-              <ChevronDown
-                className={`h-5 w-5 shrink-0 text-yellow-600 transition-transform ${
-                  isOpen ? "rotate-180" : ""
+              <span className="text-base font-extrabold tracking-tight text-black">
+                {item.q}
+              </span>
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
+                  isOpen ? "bg-yellow-400 text-black" : "bg-yellow-50 text-yellow-700"
                 }`}
-              />
+              >
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </span>
             </button>
             {isOpen && (
-              <div className="border-t border-yellow-200 px-5 py-4 text-sm leading-relaxed text-amber-950">
+              <div className="border-t border-yellow-200/80 px-5 py-4 text-sm leading-relaxed text-amber-950">
                 {item.a}
               </div>
             )}

@@ -211,19 +211,22 @@ export default function PlatformPage() {
     { key: "alerts", label: "WhatsApp Alerts", icon: BellRing },
   ];
 
+  const modalInputClass =
+    "rounded-xl border border-yellow-300 bg-white px-3.5 py-2.5 text-sm font-medium text-black outline-none transition focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200";
+
   return (
     <div className="flex min-h-screen bg-white text-black">
-      {/* SIDEBAR (Gold & White ONLY) */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r-2 border-yellow-300 bg-yellow-50 p-5 lg:flex">
+      {/* DESKTOP SIDEBAR (Gold & White ONLY) */}
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-yellow-300 bg-yellow-50/75 p-5 lg:flex">
         <div>
-          <Link href="/" className="block">
+          <Link href="/" className="block rounded-lg">
             <Z9Logo size="sm" variant="on-white" />
           </Link>
-          <p className="mt-2 text-xs font-extrabold uppercase tracking-wider text-yellow-700">
+          <p className="mt-2.5 text-[11px] font-black uppercase tracking-widest text-yellow-700">
             Smart Workshop Platform
           </p>
 
-          <nav className="mt-8 space-y-2">
+          <nav className="mt-8 space-y-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.key;
@@ -232,13 +235,13 @@ export default function PlatformPage() {
                   key={item.key}
                   type="button"
                   onClick={() => setActiveTab(item.key)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-extrabold transition ${
+                  className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-extrabold transition-all duration-150 ${
                     active
-                      ? "bg-yellow-400 text-black shadow-sm"
+                      ? "bg-yellow-400 text-black shadow-xs"
                       : "bg-white text-black hover:bg-yellow-100"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4 shrink-0" />
                   {item.label}
                 </button>
               );
@@ -246,17 +249,17 @@ export default function PlatformPage() {
           </nav>
         </div>
 
-        <div className="space-y-3 rounded-2xl border-2 border-yellow-400 bg-white p-4">
+        <div className="z9-card-shadow space-y-3 rounded-2xl border border-yellow-400 bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-extrabold text-black">
             <Database className="h-4 w-4 text-yellow-600" />
             Dual-DB Architecture
           </div>
-          <p className="text-xs font-medium text-amber-950">
+          <p className="text-xs leading-relaxed font-medium text-amber-950">
             Supabase (Auth + RLS) &amp; Convex (Real-Time Sync) ready.
           </p>
           <Link
             href="/"
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-yellow-400 bg-yellow-50 py-1.5 text-xs font-bold text-black hover:bg-yellow-100"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-yellow-400 bg-yellow-50 py-2 text-xs font-extrabold text-black transition hover:bg-yellow-100"
           >
             <Home className="h-3.5 w-3.5" />
             Back to Website
@@ -265,84 +268,117 @@ export default function PlatformPage() {
       </aside>
 
       {/* MAIN WORKSPACE */}
-      <div className="flex flex-1 flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-yellow-300 bg-white px-6 py-4">
-          <div>
-            <h1 className="text-xl font-black text-black">
-              Z9 Automotive — Workshop Console
-            </h1>
-            <p className="text-xs font-semibold text-amber-950">
-              Main Branch • Bengaluru • Real-Time Bay &amp; Billing Operations
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-yellow-600" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search reg no, job #, customer..."
-                className="w-56 rounded-xl border-2 border-yellow-300 bg-white py-2 pl-9 pr-3 text-xs font-semibold text-black outline-none focus:border-yellow-500 sm:w-64"
-              />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="border-b border-yellow-300 bg-white px-4 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Link href="/" className="lg:hidden">
+                <Z9Logo size="sm" variant="on-white" />
+              </Link>
+              <div>
+                <h1 className="text-lg font-black tracking-tight text-black sm:text-xl">
+                  Z9 Automotive — Workshop Console
+                </h1>
+                <p className="text-xs font-semibold text-amber-950">
+                  Main Branch • Bengaluru • Real-Time Bay &amp; Billing Operations
+                </p>
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowNewModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-xs font-extrabold text-black shadow-sm hover:bg-yellow-500"
-            >
-              <Plus className="h-4 w-4" />
-              New Job Card
-            </button>
+            <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
+              <div className="relative flex-1 sm:flex-initial">
+                <Search className="absolute left-3 top-2.5 h-4 w-4 text-yellow-600" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search reg no, job #, customer..."
+                  className="w-full rounded-xl border border-yellow-300 bg-white py-2 pl-9 pr-3 text-xs font-semibold text-black outline-none transition focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 sm:w-64"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowNewModal(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2.5 text-xs font-extrabold text-black shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-500"
+              >
+                <Plus className="h-4 w-4" />
+                New Job Card
+              </button>
+            </div>
+          </div>
+
+          {/* MOBILE / TABLET TAB BAR */}
+          <div className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:hidden">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => setActiveTab(item.key)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
+                    active
+                      ? "border-yellow-500 bg-yellow-400 text-black"
+                      : "border-yellow-300 bg-white text-black hover:bg-yellow-50"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
         </header>
 
-        <main className="flex-1 bg-yellow-50/40 p-6">
+        <main className="flex-1 bg-yellow-50/45 p-4 sm:p-6">
           {/* KPI ROW */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border-2 border-yellow-300 bg-white p-5">
+            <div className="z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-5 transition hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase text-amber-950">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
                   Active Job Cards
                 </span>
                 <Wrench className="h-5 w-5 text-yellow-600" />
               </div>
-              <p className="mt-2 text-3xl font-black text-black">
+              <p className="mt-2.5 text-3xl font-black tracking-tight text-black">
                 {activeCount}
               </p>
             </div>
-            <div className="rounded-2xl border-2 border-yellow-300 bg-white p-5">
+
+            <div className="z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-5 transition hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase text-amber-950">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
                   Estimated Pipeline
                 </span>
                 <ShoppingBag className="h-5 w-5 text-yellow-600" />
               </div>
-              <p className="mt-2 text-3xl font-black text-black">
+              <p className="mt-2.5 text-3xl font-black tracking-tight text-black">
                 ₹{totalRevenue.toLocaleString("en-IN")}
               </p>
             </div>
-            <div className="rounded-2xl border-2 border-yellow-300 bg-white p-5">
+
+            <div className="z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-5 transition hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase text-amber-950">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
                   Ready for Delivery
                 </span>
                 <Users className="h-5 w-5 text-yellow-600" />
               </div>
-              <p className="mt-2 text-3xl font-black text-black">
+              <p className="mt-2.5 text-3xl font-black tracking-tight text-black">
                 {readyCount}
               </p>
             </div>
-            <div className="rounded-2xl border-2 border-yellow-400 bg-yellow-400 p-5">
+
+            <div className="z9-card-shadow rounded-2xl border-2 border-yellow-500 bg-gradient-to-br from-yellow-400 to-yellow-300 p-5 transition hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase text-black">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-black">
                   Low-Stock Alerts
                 </span>
                 <Package className="h-5 w-5 text-black" />
               </div>
-              <p className="mt-2 text-3xl font-black text-black">
+              <p className="mt-2.5 text-3xl font-black tracking-tight text-black">
                 {lowStockCount} Parts
               </p>
             </div>
@@ -350,39 +386,39 @@ export default function PlatformPage() {
 
           {/* JOB CARDS TABLE */}
           {(activeTab === "dashboard" || activeTab === "jobs") && (
-            <section className="mt-8 rounded-2xl border-2 border-yellow-300 bg-white p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-black text-black">
+            <section className="z9-card-shadow mt-8 rounded-2xl border border-yellow-300 bg-white p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-lg font-black tracking-tight text-black">
                   Digital Job Cards (Click Status to Advance)
                 </h2>
-                <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3 py-1 text-xs font-bold text-black">
+                <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3 py-1 text-xs font-extrabold text-black">
                   {filteredJobs.length} Records
                 </span>
               </div>
 
               <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-left text-sm">
+                <table className="w-full min-w-[680px] text-left text-sm">
                   <thead>
-                    <tr className="border-b-2 border-yellow-300 bg-yellow-100 text-xs font-extrabold uppercase text-black">
-                      <th className="p-3">Job #</th>
-                      <th className="p-3">Vehicle</th>
-                      <th className="p-3">Customer</th>
-                      <th className="p-3">Service</th>
-                      <th className="p-3">Mechanic</th>
-                      <th className="p-3">Estimate</th>
-                      <th className="p-3">Status</th>
+                    <tr className="border-b-2 border-yellow-300 bg-yellow-100/90 text-[11px] font-black uppercase tracking-wider text-black">
+                      <th className="rounded-tl-xl p-3.5">Job #</th>
+                      <th className="p-3.5">Vehicle</th>
+                      <th className="p-3.5">Customer</th>
+                      <th className="p-3.5">Service</th>
+                      <th className="p-3.5">Mechanic</th>
+                      <th className="p-3.5">Estimate</th>
+                      <th className="rounded-tr-xl p-3.5">Status</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredJobs.map((job) => (
                       <tr
                         key={job.id}
-                        className="border-b border-yellow-200 hover:bg-yellow-50/70"
+                        className="border-b border-yellow-200/80 transition-colors last:border-b-0 hover:bg-yellow-50/70"
                       >
-                        <td className="p-3 font-extrabold text-black">
+                        <td className="p-3.5 font-extrabold text-black">
                           {job.jobNumber}
                         </td>
-                        <td className="p-3">
+                        <td className="p-3.5">
                           <p className="font-bold text-black">
                             {job.vehicleReg}
                           </p>
@@ -390,7 +426,7 @@ export default function PlatformPage() {
                             {job.vehicleModel}
                           </p>
                         </td>
-                        <td className="p-3">
+                        <td className="p-3.5">
                           <p className="font-bold text-black">
                             {job.customerName}
                           </p>
@@ -398,20 +434,20 @@ export default function PlatformPage() {
                             {job.customerPhone}
                           </p>
                         </td>
-                        <td className="p-3 text-xs font-semibold text-black">
+                        <td className="p-3.5 text-xs font-semibold text-black">
                           {job.serviceType}
                         </td>
-                        <td className="p-3 text-xs font-bold text-amber-950">
+                        <td className="p-3.5 text-xs font-bold text-amber-950">
                           {job.mechanicName}
                         </td>
-                        <td className="p-3 font-extrabold text-black">
+                        <td className="p-3.5 font-extrabold text-black">
                           ₹{job.estimatedAmount.toLocaleString("en-IN")}
                         </td>
-                        <td className="p-3">
+                        <td className="p-3.5">
                           <button
                             type="button"
                             onClick={() => handleAdvanceStatus(job.id)}
-                            className="rounded-full border border-yellow-500 bg-yellow-400 px-3 py-1 text-xs font-extrabold text-black transition hover:bg-yellow-500"
+                            className="rounded-full border border-yellow-500 bg-yellow-400 px-3.5 py-1 text-xs font-extrabold text-black shadow-2xs transition hover:bg-yellow-500"
                           >
                             {job.status}
                           </button>
@@ -426,8 +462,8 @@ export default function PlatformPage() {
 
           {/* INVENTORY */}
           {(activeTab === "dashboard" || activeTab === "inventory") && (
-            <section className="mt-8 rounded-2xl border-2 border-yellow-300 bg-white p-6">
-              <h2 className="text-lg font-black text-black">
+            <section className="z9-card-shadow mt-8 rounded-2xl border border-yellow-300 bg-white p-5 sm:p-6">
+              <h2 className="text-lg font-black tracking-tight text-black">
                 Spare Parts Inventory &amp; Low-Stock Alerts
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -436,26 +472,26 @@ export default function PlatformPage() {
                   return (
                     <div
                       key={part.sku}
-                      className={`rounded-xl border-2 p-4 ${
+                      className={`rounded-2xl border p-4 transition hover:-translate-y-0.5 ${
                         isLow
-                          ? "border-yellow-500 bg-yellow-100"
+                          ? "border-2 border-yellow-500 bg-yellow-100/90"
                           : "border-yellow-300 bg-white"
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-amber-950">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold tracking-wide text-amber-950">
                           {part.sku}
                         </span>
                         {isLow && (
-                          <span className="rounded-full bg-yellow-400 px-2 py-0.5 text-[10px] font-extrabold text-black">
+                          <span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-[10px] font-extrabold text-black">
                             LOW STOCK
                           </span>
                         )}
                       </div>
-                      <p className="mt-2 text-sm font-extrabold text-black">
+                      <p className="mt-2.5 text-sm font-extrabold leading-snug text-black">
                         {part.name}
                       </p>
-                      <div className="mt-3 flex items-center justify-between text-xs font-bold text-black">
+                      <div className="mt-3 flex items-center justify-between border-t border-yellow-200 pt-2.5 text-xs font-extrabold text-black">
                         <span>Qty: {part.stock}</span>
                         <span>₹{part.price}</span>
                       </div>
@@ -468,13 +504,13 @@ export default function PlatformPage() {
 
           {/* BILLING / ALERTS TABS */}
           {(activeTab === "billing" || activeTab === "alerts") && (
-            <section className="mt-8 rounded-2xl border-2 border-yellow-400 bg-white p-8">
-              <h2 className="text-xl font-black text-black">
+            <section className="z9-card-shadow mt-8 rounded-2xl border-2 border-yellow-400 bg-white p-6 sm:p-8">
+              <h2 className="text-xl font-black tracking-tight text-black">
                 {activeTab === "billing"
                   ? "GST Billing & CA Export Center"
                   : "Automated WhatsApp Service Alerts"}
               </h2>
-              <p className="mt-2 text-sm text-amber-950">
+              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-amber-950">
                 {activeTab === "billing"
                   ? "Generate 18% GST-compliant tax invoices, counter sale receipts, and monthly GSTR-1 Excel exports directly from your Supabase PostgreSQL ledger."
                   : "Send live job-card tracking links, digital estimates, and 90-day service reminders automatically via WhatsApp."}
@@ -487,21 +523,22 @@ export default function PlatformPage() {
       {/* NEW JOB CARD MODAL */}
       {showNewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-yellow-950/30 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl border-2 border-yellow-400 bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-yellow-200 pb-3">
-              <h3 className="text-lg font-black text-black">
+          <div className="z9-hero-shadow w-full max-w-lg rounded-3xl border-2 border-yellow-400 bg-white p-6 sm:p-7">
+            <div className="flex items-center justify-between border-b border-yellow-200 pb-3.5">
+              <h3 className="text-lg font-black tracking-tight text-black">
                 Create Digital Job Card
               </h3>
               <button
                 type="button"
                 onClick={() => setShowNewModal(false)}
-                className="rounded-lg border border-yellow-300 p-1.5 text-black hover:bg-yellow-50"
+                aria-label="Close modal"
+                className="rounded-xl border border-yellow-300 p-1.5 text-black transition hover:bg-yellow-50"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateJob} className="mt-4 grid gap-3 sm:grid-cols-2">
+            <form onSubmit={handleCreateJob} className="mt-5 grid gap-3.5 sm:grid-cols-2">
               <input
                 required
                 placeholder="Vehicle Reg (e.g. KA-05-ZZ-9999)"
@@ -509,7 +546,7 @@ export default function PlatformPage() {
                 onChange={(e) =>
                   setNewJob({ ...newJob, vehicleReg: e.target.value })
                 }
-                className="rounded-lg border-2 border-yellow-300 bg-white px-3 py-2 text-sm text-black outline-none focus:border-yellow-500"
+                className={modalInputClass}
               />
               <input
                 required
@@ -518,7 +555,7 @@ export default function PlatformPage() {
                 onChange={(e) =>
                   setNewJob({ ...newJob, vehicleModel: e.target.value })
                 }
-                className="rounded-lg border-2 border-yellow-300 bg-white px-3 py-2 text-sm text-black outline-none focus:border-yellow-500"
+                className={modalInputClass}
               />
               <input
                 required
@@ -527,7 +564,7 @@ export default function PlatformPage() {
                 onChange={(e) =>
                   setNewJob({ ...newJob, customerName: e.target.value })
                 }
-                className="rounded-lg border-2 border-yellow-300 bg-white px-3 py-2 text-sm text-black outline-none focus:border-yellow-500"
+                className={modalInputClass}
               />
               <input
                 required
@@ -536,7 +573,7 @@ export default function PlatformPage() {
                 onChange={(e) =>
                   setNewJob({ ...newJob, customerPhone: e.target.value })
                 }
-                className="rounded-lg border-2 border-yellow-300 bg-white px-3 py-2 text-sm text-black outline-none focus:border-yellow-500"
+                className={modalInputClass}
               />
               <input
                 required
@@ -545,7 +582,7 @@ export default function PlatformPage() {
                 onChange={(e) =>
                   setNewJob({ ...newJob, serviceType: e.target.value })
                 }
-                className="sm:col-span-2 rounded-lg border-2 border-yellow-300 bg-white px-3 py-2 text-sm text-black outline-none focus:border-yellow-500"
+                className={`sm:col-span-2 ${modalInputClass}`}
               />
               <input
                 required
@@ -554,7 +591,7 @@ export default function PlatformPage() {
                 onChange={(e) =>
                   setNewJob({ ...newJob, mechanicName: e.target.value })
                 }
-                className="rounded-lg border-2 border-yellow-300 bg-white px-3 py-2 text-sm text-black outline-none focus:border-yellow-500"
+                className={modalInputClass}
               />
               <input
                 required
@@ -565,11 +602,11 @@ export default function PlatformPage() {
                 onChange={(e) =>
                   setNewJob({ ...newJob, estimatedAmount: e.target.value })
                 }
-                className="rounded-lg border-2 border-yellow-300 bg-white px-3 py-2 text-sm text-black outline-none focus:border-yellow-500"
+                className={modalInputClass}
               />
               <button
                 type="submit"
-                className="sm:col-span-2 mt-2 rounded-xl bg-yellow-400 py-3 text-sm font-extrabold text-black hover:bg-yellow-500"
+                className="sm:col-span-2 mt-2 rounded-xl bg-yellow-400 py-3.5 text-sm font-extrabold text-black shadow-sm transition hover:bg-yellow-500"
               >
                 Create Job Card
               </button>

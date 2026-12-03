@@ -5,49 +5,49 @@ import { Z9Logo } from "./Z9Logo";
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-yellow-400 bg-yellow-50 text-black">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="border-t-2 border-yellow-400 bg-gradient-to-b from-yellow-50 to-yellow-100/70 text-black">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div>
+          <div className="space-y-4">
             <Z9Logo size="md" variant="on-white" />
-            <p className="mt-4 text-sm leading-relaxed text-amber-950">
+            <p className="text-sm leading-relaxed text-amber-950">
               Z9 Automotive is an all-in-one cloud &amp; real-time garage
               management platform built for modern car, bike, EV, and
               multi-branch automotive workshops.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-yellow-400 bg-white px-3 py-1 text-xs font-bold text-black">
+            <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400 bg-white px-3.5 py-1.5 text-xs font-extrabold text-black shadow-2xs">
               <ShieldCheck className="h-4 w-4 text-yellow-600" />
               Supabase RLS + Convex Real-Time
             </div>
           </div>
 
           <div>
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-black">
+            <h3 className="text-xs font-black uppercase tracking-widest text-black">
               Quick Links
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm font-medium text-amber-950">
+            <ul className="mt-4 space-y-2.5 text-sm font-semibold text-amber-950">
               <li>
-                <Link href="/" className="hover:text-yellow-700">
+                <Link href="/" className="transition hover:text-black hover:underline">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/#features" className="hover:text-yellow-700">
+                <Link href="/#features" className="transition hover:text-black hover:underline">
                   Core Features
                 </Link>
               </li>
               <li>
-                <Link href="/#workshops" className="hover:text-yellow-700">
+                <Link href="/#workshops" className="transition hover:text-black hover:underline">
                   Workshop Solutions
                 </Link>
               </li>
               <li>
-                <Link href="/#pricing" className="hover:text-yellow-700">
+                <Link href="/#pricing" className="transition hover:text-black hover:underline">
                   Pricing Plans
                 </Link>
               </li>
               <li>
-                <Link href="/platform" className="hover:text-yellow-700">
+                <Link href="/platform" className="transition hover:text-black hover:underline">
                   Z9 Web Platform
                 </Link>
               </li>
@@ -55,7 +55,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-black">
+            <h3 className="text-xs font-black uppercase tracking-widest text-black">
               Core Modules
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm font-medium text-amber-950">
@@ -69,21 +69,27 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-black">
+            <h3 className="text-xs font-black uppercase tracking-widest text-black">
               Contact Z9 Automotive
             </h3>
-            <ul className="mt-4 space-y-3 text-sm font-medium text-amber-950">
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-yellow-600" />
+            <ul className="mt-4 space-y-3.5 text-sm font-medium text-amber-950">
+              <li className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-yellow-300 bg-white">
+                  <Phone className="h-3.5 w-3.5 text-yellow-700" />
+                </span>
                 +91 98765 43210
               </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-yellow-600" />
+              <li className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-yellow-300 bg-white">
+                  <Mail className="h-3.5 w-3.5 text-yellow-700" />
+                </span>
                 support@z9automotive.com
               </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-yellow-600" />
-                Bengaluru &amp; Pan-India Workshop Support
+              <li className="flex items-start gap-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-yellow-300 bg-white">
+                  <MapPin className="h-3.5 w-3.5 text-yellow-700" />
+                </span>
+                <span>Bengaluru &amp; Pan-India Workshop Support</span>
               </li>
             </ul>
           </div>
@@ -91,7 +97,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-yellow-300 pt-6 text-xs font-semibold text-amber-950 sm:flex-row">
           <p>© {new Date().getFullYear()} Z9 Automotive. All rights reserved.</p>
-          <p>Built exclusively in Gold &amp; White with Enterprise Security.</p>
+          <p>Gold &amp; White Edition • Enterprise Workshop Security</p>
         </div>
       </div>
     </footer>
