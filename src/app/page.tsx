@@ -29,6 +29,7 @@ import { Footer } from "@/components/Footer";
 import { TrialLeadForm } from "@/components/TrialLeadForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
+import { HeroCarShowcase } from "@/components/HeroCarShowcase";
 
 const coreFeatures = [
   {
@@ -164,28 +165,31 @@ export default function HomePage() {
     <div className="min-h-screen bg-white text-black">
       <Navbar />
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-yellow-300 bg-gradient-to-b from-white via-yellow-50/55 to-white">
+      {/* HERO SECTION (Inspired by Automotive Flagship Showcase, in Gold & White) */}
+      <section className="relative overflow-hidden border-b-2 border-yellow-300 bg-gradient-to-b from-white via-yellow-50/45 to-white">
+        {/* Giant subtle automotive watermark typography behind car */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 top-8 h-96 w-96 rounded-full bg-yellow-200/45 blur-3xl"
-        />
+          className="pointer-events-none absolute right-[-2%] top-6 hidden select-none text-[110px] font-black uppercase leading-none tracking-tighter text-yellow-200/55 lg:block xl:text-[150px]"
+        >
+          Z9 AUTO
+        </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-24">
-          <div className="z9-animate-in lg:col-span-6">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-14 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-20">
+          <div className="z9-animate-in lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400 bg-yellow-100/90 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-black shadow-2xs">
               <Sparkles className="h-3.5 w-3.5 text-yellow-700" />
               Z9 Automotive • Smart Garage Platform
             </div>
 
-            <h1 className="mt-6 text-4xl font-black leading-[1.08] tracking-tight text-black sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="mt-5 text-4xl font-black leading-[1.06] tracking-tight text-black sm:text-5xl">
               Garage Management Software for{" "}
               <span className="inline-block rounded-lg bg-yellow-300 px-2.5 py-0.5 text-black">
                 Modern Workshops
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-amber-950 sm:text-lg">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-amber-950 sm:text-lg">
               All-in-one Z9 Automotive platform to simplify digital job cards,
               GST billing, counter sales, spare parts inventory, CRM, staff
               payroll, and WhatsApp service alerts.
@@ -206,132 +210,34 @@ export default function HomePage() {
                 Open Z9 Web Platform
               </Link>
             </div>
-
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-yellow-300/80 pt-6">
-              <div>
-                <p className="text-2xl font-black tracking-tight text-black sm:text-3xl">
-                  60 sec
-                </p>
-                <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-amber-950">
-                  Digital Job Card
-                </p>
-              </div>
-              <div>
-                <p className="text-2xl font-black tracking-tight text-black sm:text-3xl">
-                  +35%
-                </p>
-                <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-amber-950">
-                  Customer Retention
-                </p>
-              </div>
-              <div>
-                <p className="text-2xl font-black tracking-tight text-black sm:text-3xl">
-                  100%
-                </p>
-                <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-amber-950">
-                  GST &amp; CA Ready
-                </p>
-              </div>
-            </div>
           </div>
 
-          {/* Live Platform Preview Card (White & Gold ONLY) */}
-          <div className="z9-animate-in lg:col-span-6">
-            <div className="z9-hero-shadow rounded-3xl border-2 border-yellow-400 bg-white p-6 sm:p-7">
-              <div className="flex items-center justify-between border-b border-yellow-200 pb-4">
-                <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-yellow-700">
-                    Z9 Live Workshop Console
-                  </p>
-                  <h2 className="mt-0.5 text-lg font-black tracking-tight text-black">
-                    Today&apos;s Bay Overview
-                  </h2>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-yellow-500 bg-yellow-400 px-3 py-1 text-xs font-extrabold text-black">
-                  <span className="h-2 w-2 rounded-full bg-black" />
-                  Live Sync
-                </span>
-              </div>
+          {/* Right Column: Yellow-Gold Performance Car + Compact Live Console HUD */}
+          <div className="z9-animate-in lg:col-span-7">
+            <HeroCarShowcase />
+          </div>
+        </div>
 
-              <div className="mt-5 grid grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-yellow-300 bg-yellow-50/80 p-3.5">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-amber-950">
-                    Active Jobs
-                  </p>
-                  <p className="mt-1 text-2xl font-black tracking-tight text-black">
-                    18
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-yellow-300 bg-yellow-50/80 p-3.5">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-amber-950">
-                    Today Revenue
-                  </p>
-                  <p className="mt-1 text-2xl font-black tracking-tight text-black">
-                    ₹64,850
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-yellow-300 bg-yellow-50/80 p-3.5">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-amber-950">
-                    Ready Delivery
-                  </p>
-                  <p className="mt-1 text-2xl font-black tracking-tight text-black">
-                    6
-                  </p>
-                </div>
+        {/* Bottom Automotive Spec & Capability Strip (like flagship reference bar) */}
+        <div className="border-t border-yellow-300 bg-yellow-50/85">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-yellow-200 px-4 sm:grid-cols-3 sm:divide-y-0 sm:px-6 lg:grid-cols-6 lg:divide-x lg:px-8">
+            {[
+              { value: "60 sec", label: "Digital Job Card" },
+              { value: "+35%", label: "Customer Retention" },
+              { value: "100%", label: "GST & CA Ready" },
+              { value: "Multi-Branch", label: "Centralized Control" },
+              { value: "WhatsApp", label: "Service Alerts" },
+              { value: "Dual-DB", label: "Supabase + Convex" },
+            ].map((spec) => (
+              <div key={spec.label} className="px-4 py-4 text-center sm:py-5">
+                <p className="text-lg font-black tracking-tight text-black sm:text-xl">
+                  {spec.value}
+                </p>
+                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-950">
+                  {spec.label}
+                </p>
               </div>
-
-              <div className="mt-5 space-y-3">
-                {[
-                  {
-                    job: "Z9-4821",
-                    car: "Hyundai Creta • KA-01-MN-4421",
-                    service: "Periodic Service + Brake Pad",
-                    status: "In Progress",
-                  },
-                  {
-                    job: "Z9-4822",
-                    car: "Tata Nexon EV • MH-12-EV-9012",
-                    service: "Battery Diagnostics & AC",
-                    status: "Quality Check",
-                  },
-                  {
-                    job: "Z9-4823",
-                    car: "Royal Enfield 350 • DL-04-AB-1189",
-                    service: "Full Engine Tune-up",
-                    status: "Ready",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.job}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-yellow-200 bg-white px-4 py-3 transition hover:border-yellow-400 hover:bg-yellow-50/40"
-                  >
-                    <div>
-                      <p className="text-sm font-extrabold tracking-tight text-black">
-                        {item.job} — {item.car}
-                      </p>
-                      <p className="mt-0.5 text-xs font-medium text-amber-950">
-                        {item.service}
-                      </p>
-                    </div>
-                    <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3 py-1 text-xs font-extrabold text-black">
-                      {item.status}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-yellow-400 px-4 py-3.5">
-                <span className="text-xs font-extrabold text-black">
-                  Try creating a live Job Card in Z9 Platform
-                </span>
-                <Link
-                  href="/platform"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-black shadow-2xs transition hover:bg-yellow-50"
-                >
-                  Launch App <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
