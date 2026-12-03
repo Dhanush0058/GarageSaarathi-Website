@@ -30,8 +30,23 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files — NEVER commit real secrets
+.env
 .env*
+!.env.example
+!.env.supabase.example
+!.env.convex.example
+
+# convex & supabase local state
+/.convex/
+/convex/_generated/
+/supabase/.temp/
+/supabase/.branches/
+
+# security keys & certificates
+*.pem
+*.key
+*.crt
 
 # vercel
 .vercel
