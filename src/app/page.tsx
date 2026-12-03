@@ -165,31 +165,31 @@ export default function HomePage() {
     <div className="min-h-screen bg-white text-black">
       <Navbar />
 
-      {/* HERO SECTION (Inspired by Automotive Flagship Showcase, in Gold & White) */}
-      <section className="relative overflow-hidden border-b-2 border-yellow-300 bg-gradient-to-b from-white via-yellow-50/45 to-white">
-        {/* Giant subtle automotive watermark typography behind car */}
+      {/* HERO SECTION (Black & Charcoal-Grey Mix Studio Backdrop ONLY here; rest of site stays White & Gold) */}
+      <section className="relative overflow-hidden border-b border-yellow-400/40 bg-gradient-to-br from-[#050506] via-[#111114] to-[#1D1D22] text-white">
+        {/* Giant subtle watermarked automotive typography behind car */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[-2%] top-6 hidden select-none text-[110px] font-black uppercase leading-none tracking-tighter text-yellow-200/55 lg:block xl:text-[150px]"
+          className="pointer-events-none absolute right-[-2%] top-6 hidden select-none text-[110px] font-black uppercase leading-none tracking-tighter text-white/[0.04] lg:block xl:text-[155px]"
         >
           Z9 AUTO
         </div>
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-14 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-20">
           <div className="z9-animate-in lg:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400 bg-yellow-100/90 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-black shadow-2xs">
-              <Sparkles className="h-3.5 w-3.5 text-yellow-700" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-yellow-300">
+              <Sparkles className="h-3.5 w-3.5 text-yellow-400" />
               Z9 Automotive • Smart Garage Platform
             </div>
 
-            <h1 className="mt-5 text-4xl font-black leading-[1.06] tracking-tight text-black sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-black leading-[1.06] tracking-tight text-white sm:text-5xl">
               Garage Management Software for{" "}
-              <span className="inline-block rounded-lg bg-yellow-300 px-2.5 py-0.5 text-black">
+              <span className="inline-block rounded-lg bg-yellow-400 px-2.5 py-0.5 text-black">
                 Modern Workshops
               </span>
             </h1>
 
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-amber-950 sm:text-lg">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-300 sm:text-lg">
               All-in-one Z9 Automotive platform to simplify digital job cards,
               GST billing, counter sales, spare parts inventory, CRM, staff
               payroll, and WhatsApp service alerts.
@@ -198,29 +198,29 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <Link
                 href="/#free-trial"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 py-3.5 text-sm font-extrabold text-black shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-500 hover:shadow-md sm:text-base"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 py-3.5 text-sm font-extrabold text-black shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-300 sm:text-base"
               >
                 Start 7-Day Free Trial
                 <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
               </Link>
               <Link
                 href="/platform"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 border-yellow-400 bg-white px-6 py-3.5 text-sm font-extrabold text-black transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-50 hover:shadow-sm sm:text-base"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-yellow-400/70 bg-transparent px-6 py-3.5 text-sm font-extrabold text-yellow-300 transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-400/10 sm:text-base"
               >
                 Open Z9 Web Platform
               </Link>
             </div>
           </div>
 
-          {/* Right Column: Yellow-Gold Performance Car + Compact Live Console HUD */}
+          {/* Right Column: Photorealistic Yellow SUV + Compact Live Console HUD */}
           <div className="z9-animate-in lg:col-span-7">
             <HeroCarShowcase />
           </div>
         </div>
 
-        {/* Bottom Automotive Spec & Capability Strip (like flagship reference bar) */}
-        <div className="border-t border-yellow-300 bg-yellow-50/85">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-yellow-200 px-4 sm:grid-cols-3 sm:divide-y-0 sm:px-6 lg:grid-cols-6 lg:divide-x lg:px-8">
+        {/* Bottom Dark-Charcoal Spec & Capability Strip (matching flagship reference) */}
+        <div className="border-t border-white/10 bg-[#0D0D10]/95">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-white/10 px-4 sm:grid-cols-3 sm:divide-y-0 sm:px-6 lg:grid-cols-6 lg:divide-x lg:px-8">
             {[
               { value: "60 sec", label: "Digital Job Card" },
               { value: "+35%", label: "Customer Retention" },
@@ -230,10 +230,10 @@ export default function HomePage() {
               { value: "Dual-DB", label: "Supabase + Convex" },
             ].map((spec) => (
               <div key={spec.label} className="px-4 py-4 text-center sm:py-5">
-                <p className="text-lg font-black tracking-tight text-black sm:text-xl">
+                <p className="text-lg font-black tracking-tight text-white sm:text-xl">
                   {spec.value}
                 </p>
-                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-950">
+                <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                   {spec.label}
                 </p>
               </div>
