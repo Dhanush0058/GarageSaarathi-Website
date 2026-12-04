@@ -153,10 +153,9 @@ export function Car3DViewer({
       opacity: 0.85,
     });
 
-    // Load real GLB with local Draco decoder (JS fallback ensures compatibility under strict CSP)
+    // Load real GLB with local Draco WASM decoder
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath("/draco/gltf/");
-    dracoLoader.setDecoderConfig({ type: "js" });
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
