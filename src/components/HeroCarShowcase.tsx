@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  RotateCw,
   ShieldCheck,
 } from "lucide-react";
 import { Car3DViewer, type CarModelKey } from "./Car3DViewer";
@@ -50,8 +49,6 @@ const vehicles: VehicleSlide[] = [
 export function HeroCarShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoSpin, setAutoSpin] = useState(true);
-  const [displayAngle, setDisplayAngle] = useState(45);
-  const [targetAngle, setTargetAngle] = useState<number | null>(null);
 
   const activeCar = vehicles[activeIndex];
 
@@ -75,19 +72,17 @@ export function HeroCarShowcase() {
         className={`pointer-events-none absolute left-1/2 top-[34%] h-64 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-colors duration-500 sm:h-72 sm:w-[480px] ${activeCar.accentGlow}`}
       />
 
-      {/* True WebGL 3D 360° Vehicle Stage */}
+      {/* Gesture-Only WebGL 3D 360° Vehicle Stage */}
       <div className="relative z-10 w-full max-w-[660px] select-none">
         <Car3DViewer
           model={activeCar.id}
           autoSpin={autoSpin}
           onUserInteract={() => setAutoSpin(false)}
-          onAngleChange={setDisplayAngle}
-          targetAngle={targetAngle}
         />
 
-        {/* 360° Control Bar + Vehicle Switcher Dots */}
-        <div className="mt-1 flex w-full flex-wrap items-center justify-between gap-3 px-2">
-          <div className="flex items-center gap-1.5">
+        {/* Minimal Vehicle Switcher Bar (Arrows + Edition Label + Dots) */}
+        <div className="mt-1 flex w-full items-center justify-between gap-3 px-2">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={prevCar}
@@ -104,29 +99,10 @@ export function HeroCarShowcase() {
             >
               <ChevronRight className="h-4 w-4" />
             </button>
-            <span className="ml-1 hidden text-[11px] font-bold tracking-wide text-zinc-300 sm:inline">
+            <span className="ml-1 text-[11px] font-bold tracking-wide text-zinc-300">
               {activeCar.name}
             </span>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setAutoSpin((prev) => !prev)}
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-widest transition ${
-              autoSpin
-                ? "border-yellow-400 bg-yellow-400 text-black shadow-sm"
-                : "border-white/20 bg-white/5 text-zinc-100 hover:border-yellow-400/70 hover:text-yellow-300"
-            }`}
-          >
-            <RotateCw
-              className={`h-3.5 w-3.5 ${
-                autoSpin ? "animate-spin text-black" : "text-yellow-400"
-              }`}
-            />
-            {autoSpin
-              ? `3D 360° Spin • ${displayAngle}°`
-              : `3D Orbit • ${displayAngle}°`}
-          </button>
 
           {/* Vehicle Selector Dots */}
           <div className="flex items-center gap-2.5">
@@ -147,28 +123,6 @@ export function HeroCarShowcase() {
               );
             })}
           </div>
-        </div>
-
-        {/* Manual 360° 3D Camera Orbit Scrubber */}
-        <div className="mx-auto mt-2.5 flex w-full max-w-xs items-center gap-2.5 px-2">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-            0°
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={360}
-            value={displayAngle}
-            onChange={(e) => {
-              setAutoSpin(false);
-              setTargetAngle(Number(e.target.value));
-            }}
-            aria-label="Orbit 3D vehicle 360 degrees"
-            className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-yellow-400"
-          />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-            360°
-          </span>
         </div>
       </div>
 
