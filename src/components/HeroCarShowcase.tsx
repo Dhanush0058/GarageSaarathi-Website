@@ -23,7 +23,7 @@ interface VehicleSlide {
 const vehicles: VehicleSlide[] = [
   {
     id: "urus",
-    name: "3D Performance SUV • Z9 Bay 01",
+    name: "Z9 Giallo Yellow-Gold • Bay 01",
     bayJob: "Z9-4821",
     service: "Periodic Service & Ceramic Brakes",
     dotClass: "bg-yellow-400",
@@ -31,17 +31,17 @@ const vehicles: VehicleSlide[] = [
   },
   {
     id: "huracan",
-    name: "3D Track Supercar • Z9 Bay 02",
+    name: "Z9 Championship Gold • Bay 02",
     bayJob: "Z9-4822",
     service: "Aero Calibration & Performance Tune",
-    dotClass: "bg-lime-400",
+    dotClass: "bg-amber-500",
     accentGlow: "bg-yellow-300/20",
   },
   {
     id: "taycan",
-    name: "3D EV Gran Turismo • Z9 Bay 03",
+    name: "Z9 Pearl White • Bay 03",
     bayJob: "Z9-4823",
-    service: "High-Voltage Battery & Alignment",
+    service: "Precision Diagnostics & Alignment",
     dotClass: "bg-white",
     accentGlow: "bg-white/15",
   },
