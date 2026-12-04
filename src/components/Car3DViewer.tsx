@@ -40,6 +40,7 @@ export function Car3DViewer({
   const bodyMatRef = useRef<THREE.MeshPhysicalMaterial | null>(null);
   const detailsMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     autoSpinRef.current = autoSpin;
@@ -152,9 +153,10 @@ export function Car3DViewer({
       opacity: 0.85,
     });
 
-    // Load real GLB with local Draco decoder
+    // Load real GLB with local Draco decoder (JS fallback ensures compatibility under strict CSP)
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath("/draco/gltf/");
+    dracoLoader.setDecoderConfig({ type: "js" });
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
@@ -169,7 +171,7 @@ export function Car3DViewer({
       "/models/ferrari.glb",
       (gltf) => {
         if (disposed) return;
-        const carModel = gltf.scene.children[0];
+        const carModel = gltf.scene.children[0] || gltf.scene;
         if (!carModel) return;
 
         const body = carModel.getObjectByName("body") as THREE.Mesh | undefined;
@@ -199,11 +201,14 @@ export function Car3DViewer({
 
         carRoot = carModel;
         scene.add(carModel);
+        setLoadError(null);
         setLoaded(true);
       },
       undefined,
-      () => {
-        // Ignore load errors if unmounted
+      (err) => {
+        if (!disposed) {
+          setLoadError(err instanceof Error ? err.message : "Failed to load 3D model");
+        }
       }
     );
 
@@ -277,10 +282,18 @@ export function Car3DViewer({
     <div className="relative h-[270px] w-full sm:h-[340px]">
       {!loaded && (
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-yellow-400 border-t-transparent" />
-          <span className="text-[11px] font-bold uppercase tracking-widest text-yellow-300">
-            Loading 3D Showroom...
-          </span>
+          {loadError ? (
+            <span className="rounded-lg border border-yellow-400/40 bg-black/70 px-3 py-1.5 text-xs font-bold text-yellow-300">
+              {loadError}
+            </span>
+          ) : (
+            <>
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-yellow-400 border-t-transparent" />
+              <span className="text-[11px] font-bold uppercase tracking-widest text-yellow-300">
+                Loading 3D Showroom...
+              </span>
+            </>
+          )}
         </div>
       )}
       <div
