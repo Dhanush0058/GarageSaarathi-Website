@@ -190,6 +190,7 @@ export function Car3DViewer({
           new THREE.MeshBasicMaterial({
             map: aoShadow,
             blending: THREE.MultiplyBlending,
+            premultipliedAlpha: true,
             transparent: true,
             depthWrite: false,
           })
