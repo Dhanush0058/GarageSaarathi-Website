@@ -155,7 +155,7 @@ const pricingPlans = [
       "Inter-Branch Stock Transfers",
       "Role-Based Access & Audit Logs",
       "Dedicated Onboarding & Priority Support",
-      "Supabase + Convex Real-Time Sync",
+      "Real-Time Cloud Sync & Backups",
     ],
   },
 ];
@@ -227,7 +227,7 @@ export default function HomePage() {
               { value: "100%", label: "GST & CA Ready" },
               { value: "Multi-Branch", label: "Centralized Control" },
               { value: "WhatsApp", label: "Service Alerts" },
-              { value: "Dual-DB", label: "Supabase + Convex" },
+              { value: "24/7 Cloud", label: "Real-Time Sync" },
             ].map((spec) => (
               <div key={spec.label} className="px-4 py-4 text-center sm:py-5">
                 <p className="text-lg font-black tracking-tight text-white sm:text-xl">

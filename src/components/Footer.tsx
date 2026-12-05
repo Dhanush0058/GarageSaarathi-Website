@@ -17,7 +17,7 @@ export function Footer() {
             </p>
             <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400 bg-white px-3.5 py-1.5 text-xs font-extrabold text-black shadow-2xs">
               <ShieldCheck className="h-4 w-4 text-yellow-600" />
-              Supabase RLS + Convex Real-Time
+              Cloud-Synced &amp; Enterprise Secure
             </div>
           </div>
 

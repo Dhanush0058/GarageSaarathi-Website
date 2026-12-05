@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: "Is my workshop data secure?",
-    a: "Yes. Z9 Automotive uses Supabase Row-Level Security (RLS) so each workshop only accesses its own records, paired with Convex real-time sync and strict HTTP security headers.",
+    a: "Yes. Z9 Automotive uses strict workshop-level data isolation, encrypted cloud sync, and enterprise security headers so each garage only accesses its own records.",
   },
 ];
 

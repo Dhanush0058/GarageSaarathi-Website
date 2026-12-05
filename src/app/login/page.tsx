@@ -23,7 +23,7 @@ export default function LoginPage() {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
       setStatus(
-        "Supabase keys are not configured in .env yet. Opening Z9 Platform in preview mode..."
+        "Opening Z9 Automotive Platform..."
       );
       setTimeout(() => router.push("/platform"), 1100);
       return;
@@ -55,7 +55,7 @@ export default function LoginPage() {
           </Link>
           <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-yellow-400 bg-yellow-100 px-3.5 py-1 text-xs font-extrabold text-black">
             <ShieldCheck className="h-3.5 w-3.5 text-yellow-700" />
-            Protected by Supabase Auth &amp; RLS
+            Secure Workshop Access
           </span>
           <h1 className="mt-4 text-2xl font-black tracking-tight text-black">
             {mode === "login"

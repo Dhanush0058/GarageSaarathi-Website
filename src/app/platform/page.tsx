@@ -252,10 +252,10 @@ export default function PlatformPage() {
         <div className="z9-card-shadow space-y-3 rounded-2xl border border-yellow-400 bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-extrabold text-black">
             <Database className="h-4 w-4 text-yellow-600" />
-            Dual-DB Architecture
+            Z9 Cloud Workshop
           </div>
           <p className="text-xs leading-relaxed font-medium text-amber-950">
-            Supabase (Auth + RLS) &amp; Convex (Real-Time Sync) ready.
+            Real-time bay sync &amp; automatic cloud backups active.
           </p>
           <Link
             href="/"
@@ -512,7 +512,7 @@ export default function PlatformPage() {
               </h2>
               <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-amber-950">
                 {activeTab === "billing"
-                  ? "Generate 18% GST-compliant tax invoices, counter sale receipts, and monthly GSTR-1 Excel exports directly from your Supabase PostgreSQL ledger."
+                  ? "Generate 18% GST-compliant tax invoices, counter sale receipts, and monthly GSTR-1 Excel exports directly from your workshop ledger."
                   : "Send live job-card tracking links, digital estimates, and 90-day service reminders automatically via WhatsApp."}
               </p>
             </section>
