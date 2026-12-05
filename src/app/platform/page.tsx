@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   BellRing,
   ClipboardList,
-  Database,
   FileSpreadsheet,
   Home,
   LayoutDashboard,
@@ -249,22 +248,13 @@ export default function PlatformPage() {
           </nav>
         </div>
 
-        <div className="z9-card-shadow space-y-3 rounded-2xl border border-yellow-400 bg-white p-4">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-black">
-            <Database className="h-4 w-4 text-yellow-600" />
-            Z9 Cloud Workshop
-          </div>
-          <p className="text-xs leading-relaxed font-medium text-amber-950">
-            Real-time bay sync &amp; automatic cloud backups active.
-          </p>
-          <Link
-            href="/"
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-yellow-400 bg-yellow-50 py-2 text-xs font-extrabold text-black transition hover:bg-yellow-100"
-          >
-            <Home className="h-3.5 w-3.5" />
-            Back to Website
-          </Link>
-        </div>
+        <Link
+          href="/"
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-yellow-400 bg-white py-2.5 text-xs font-extrabold text-black shadow-2xs transition hover:bg-yellow-100"
+        >
+          <Home className="h-3.5 w-3.5" />
+          Back to Website
+        </Link>
       </aside>
 
       {/* MAIN WORKSPACE */}
