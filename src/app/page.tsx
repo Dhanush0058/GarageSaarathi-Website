@@ -177,8 +177,7 @@ export default function HomePage() {
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-14 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-20">
           <div className="z9-animate-in lg:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-yellow-300">
-              <Sparkles className="h-3.5 w-3.5 text-yellow-400" />
+            <div className="inline-flex items-center rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-yellow-300">
               Z9 Automotive • Smart Garage Platform
             </div>
 
