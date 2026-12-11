@@ -82,7 +82,12 @@ export function Car3DViewer({
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(
+      width < 480 ? 44 : 36,
+      width / height,
+      0.1,
+      100
+    );
     camera.position.set(4.0, 1.35, -4.1);
     cameraRef.current = camera;
 
@@ -251,6 +256,7 @@ export function Car3DViewer({
       const w = entry.contentRect.width;
       const h = entry.contentRect.height;
       if (w > 0 && h > 0) {
+        camera.fov = w < 480 ? 44 : 36;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
@@ -279,7 +285,7 @@ export function Car3DViewer({
   }, []);
 
   return (
-    <div className="relative h-[270px] w-full sm:h-[340px]">
+    <div className="relative h-[240px] w-full sm:h-[340px]">
       {!loaded && (
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
           {loadError ? (
