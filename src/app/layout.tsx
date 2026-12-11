@@ -25,7 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-white text-black">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className="bg-white text-black"
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-white text-black antialiased`}
       >
