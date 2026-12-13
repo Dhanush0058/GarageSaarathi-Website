@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Car,
   Check,
+  ChevronDown,
   ClipboardList,
   Plus,
+  Search,
   Trash2,
   User,
   Wrench,
@@ -30,14 +32,23 @@ interface JobCardBuilderProps {
   onCreate: (job: BuiltJobCard) => void;
 }
 
-const QUICK_COMPLAINTS = [
-  { complaint: "Engine oil & filter overdue", solution: "Full synthetic oil & OEM filter change" },
-  { complaint: "Brake squeal / low pad thickness", solution: "Front & rear brake pad inspection & replacement" },
-  { complaint: "AC cooling insufficient", solution: "AC gas top-up & cabin filter cleaning" },
-  { complaint: "Wheel vibration at 80+ km/h", solution: "4-wheel balancing & laser alignment" },
+const INITIAL_VEHICLES = [
+  "Hyundai Creta SX",
+  "Tata Nexon EV Max",
+  "Maruti Suzuki Swift",
+  "Honda City ZX",
+  "Mahindra XUV700",
+  "Kia Seltos HTX",
+  "Toyota Fortuner",
+  "Royal Enfield Classic 350",
+  "MG ZS EV",
+  "BMW X5",
+  "Lamborghini Urus Performante",
 ];
 
-const CATEGORIES = [
+const INITIAL_MECHANICS = ["Vikram S.", "Imran K.", "Suresh P.", "Manoj R."];
+
+const INITIAL_CATEGORIES = [
   "Periodic Service",
   "Mechanical & Engine",
   "Brakes & Suspension",
@@ -46,8 +57,187 @@ const CATEGORIES = [
   "Detailing & Body",
 ];
 
+const INITIAL_SUBCATEGORIES = [
+  "40,000 km Major Service",
+  "Synthetic Oil & Filter Change",
+  "Brake Pad & Rotor Service",
+  "AC Gas Top-Up & Coil Clean",
+  "HV Battery Health Scan",
+  "Ceramic Coating & Polish",
+];
+
+const QUICK_COMPLAINTS = [
+  {
+    complaint: "Engine oil & filter overdue",
+    solution: "Full synthetic oil & OEM filter change",
+  },
+  {
+    complaint: "Brake squeal / low pad thickness",
+    solution: "Front & rear brake pad inspection & replacement",
+  },
+  {
+    complaint: "AC cooling insufficient",
+    solution: "AC gas top-up & cabin filter cleaning",
+  },
+  {
+    complaint: "Wheel vibration at 80+ km/h",
+    solution: "4-wheel balancing & laser alignment",
+  },
+];
+
 function cleanInput(v: string): string {
   return v.replace(/[<>]/g, "").trimStart();
+}
+
+interface CreatableDropdownProps {
+  label: string;
+  required?: boolean;
+  value: string;
+  options: string[];
+  placeholder: string;
+  addLabel: string;
+  onSelect: (val: string) => void;
+  onAddOption: (newVal: string) => void;
+}
+
+function CreatableDropdown({
+  label,
+  required,
+  value,
+  options,
+  placeholder,
+  addLabel,
+  onSelect,
+  onAddOption,
+}: CreatableDropdownProps) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleOutside(e: MouseEvent) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
+
+  const trimmed = cleanInput(query).trim();
+  const filtered = options.filter((opt) =>
+    opt.toLowerCase().includes(trimmed.toLowerCase())
+  );
+  const exactExists = options.some(
+    (opt) => opt.toLowerCase() === trimmed.toLowerCase()
+  );
+
+  function handleAdd() {
+    if (!trimmed) return;
+    onAddOption(trimmed);
+    onSelect(trimmed);
+    setQuery("");
+    setOpen(false);
+  }
+
+  return (
+    <div ref={containerRef} className="relative">
+      <label className="block text-xs font-semibold text-black">
+        {label} {required && "*"}
+      </label>
+
+      <button
+        type="button"
+        onClick={() => setOpen((p) => !p)}
+        className="mt-1.5 flex w-full items-center justify-between rounded-xl border border-yellow-300 bg-white px-3.5 py-2.5 text-left text-sm font-medium text-black outline-none transition hover:border-yellow-500 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-300/60"
+      >
+        <span className={value ? "text-black" : "text-amber-950/60"}>
+          {value || placeholder}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-yellow-600 transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div className="z9-card-shadow absolute left-0 right-0 z-40 mt-1.5 overflow-hidden rounded-xl border-2 border-yellow-400 bg-white">
+          <div className="flex items-center gap-2 border-b border-yellow-200 bg-yellow-50/70 px-3 py-2">
+            <Search className="h-3.5 w-3.5 shrink-0 text-yellow-600" />
+            <input
+              type="text"
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(cleanInput(e.target.value))}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  if (filtered.length === 1 && exactExists) {
+                    onSelect(filtered[0]);
+                    setQuery("");
+                    setOpen(false);
+                  } else if (trimmed) {
+                    handleAdd();
+                  }
+                }
+              }}
+              placeholder="Search or type new..."
+              className="w-full bg-transparent text-sm font-medium text-black outline-none"
+            />
+          </div>
+
+          <div className="max-h-48 overflow-y-auto py-1">
+            {filtered.map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => {
+                  onSelect(opt);
+                  setQuery("");
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-sm transition hover:bg-yellow-50 ${
+                  opt === value
+                    ? "bg-yellow-100 font-semibold text-black"
+                    : "font-medium text-black"
+                }`}
+              >
+                <span>{opt}</span>
+                {opt === value && <Check className="h-3.5 w-3.5 text-yellow-700" />}
+              </button>
+            ))}
+
+            {filtered.length === 0 && !trimmed && (
+              <p className="px-3.5 py-2 text-xs text-amber-950">
+                No suggestions found.
+              </p>
+            )}
+          </div>
+
+          <div className="border-t border-yellow-200 bg-yellow-50 p-1.5">
+            {trimmed && !exactExists ? (
+              <button
+                type="button"
+                onClick={handleAdd}
+                className="flex w-full items-center gap-1.5 rounded-lg bg-yellow-400 px-3 py-2 text-xs font-semibold text-black transition hover:bg-yellow-500"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                {addLabel}: &ldquo;{trimmed}&rdquo;
+              </button>
+            ) : (
+              <p className="px-2 py-1 text-xs font-medium text-amber-950">
+                Type above to {addLabel.toLowerCase()}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
@@ -55,10 +245,21 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [vehicleReg, setVehicleReg] = useState("");
+
+  const [vehicleOptions, setVehicleOptions] = useState(INITIAL_VEHICLES);
   const [vehicleModel, setVehicleModel] = useState("");
+
+  const [mechanicOptions, setMechanicOptions] = useState(INITIAL_MECHANICS);
   const [mechanicName, setMechanicName] = useState("Vikram S.");
+
+  const [categoryOptions, setCategoryOptions] = useState(INITIAL_CATEGORIES);
   const [category, setCategory] = useState("Periodic Service");
+
+  const [subcategoryOptions, setSubcategoryOptions] = useState(
+    INITIAL_SUBCATEGORIES
+  );
   const [subcategory, setSubcategory] = useState("");
+
   const [complaints, setComplaints] = useState<
     { complaint: string; solution: string }[]
   >([]);
@@ -137,12 +338,12 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
             <h2 className="text-xl font-bold tracking-tight text-black">
               Job Card Workspace
             </h2>
-            <p className="text-sm font-medium text-amber-950">
+            <p className="text-sm text-amber-950">
               Create customers, register vehicles, log complaints, and build GST job cards.
             </p>
           </div>
         </div>
-        <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3.5 py-1 text-sm font-semibold text-black shadow-[0_0_16px_rgba(245,197,24,0.35)]">
+        <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3.5 py-1 text-xs font-semibold text-black shadow-[0_0_16px_rgba(245,197,24,0.35)]">
           Series: General (Z9-0011)
         </span>
       </div>
@@ -154,7 +355,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
       >
         <div className="border-b border-yellow-200 pb-4">
           <h3 className="text-base font-bold text-black">Build Job Card</h3>
-          <p className="mt-0.5 text-sm text-amber-950">
+          <p className="mt-0.5 text-xs text-amber-950">
             Complete the 3-step workflow below to assign a mechanic and generate a live bay order.
           </p>
         </div>
@@ -210,7 +411,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label className="block text-sm font-semibold text-black">
+                <label className="block text-xs font-semibold text-black">
                   Customer Name *
                 </label>
                 <input
@@ -222,7 +423,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-black">
+                <label className="block text-xs font-semibold text-black">
                   Phone / WhatsApp *
                 </label>
                 <input
@@ -234,7 +435,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-black">
+                <label className="block text-xs font-semibold text-black">
                   Vehicle Registration *
                 </label>
                 <input
@@ -247,61 +448,65 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                   className={fieldClass}
                 />
               </div>
-              <div>
-                <label className="block text-sm font-semibold text-black">
-                  Vehicle Make &amp; Model *
-                </label>
-                <input
-                  required
-                  value={vehicleModel}
-                  onChange={(e) => setVehicleModel(cleanInput(e.target.value))}
-                  placeholder="e.g. Hyundai Creta SX"
-                  className={fieldClass}
-                />
-              </div>
+
+              <CreatableDropdown
+                label="Vehicle Make & Model"
+                required
+                value={vehicleModel}
+                options={vehicleOptions}
+                placeholder="Select or add vehicle..."
+                addLabel="+ Add new vehicle"
+                onSelect={setVehicleModel}
+                onAddOption={(val) =>
+                  setVehicleOptions((prev) =>
+                    prev.includes(val) ? prev : [val, ...prev]
+                  )
+                }
+              />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <div>
-                <label className="block text-sm font-semibold text-black">
-                  Assign Mechanic
-                </label>
-                <select
-                  value={mechanicName}
-                  onChange={(e) => setMechanicName(e.target.value)}
-                  className={fieldClass}
-                >
-                  <option>Vikram S.</option>
-                  <option>Imran K.</option>
-                  <option>Suresh P.</option>
-                  <option>Manoj R.</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-black">
-                  Job Card Category
-                </label>
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className={fieldClass}
-                >
-                  {CATEGORIES.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-black">
-                  Job Subcategory (Optional)
-                </label>
-                <input
-                  value={subcategory}
-                  onChange={(e) => setSubcategory(cleanInput(e.target.value))}
-                  placeholder="e.g. 40,000 km Major Service"
-                  className={fieldClass}
-                />
-              </div>
+              <CreatableDropdown
+                label="Assign Mechanic"
+                value={mechanicName}
+                options={mechanicOptions}
+                placeholder="Select or add mechanic..."
+                addLabel="+ Add new mechanic"
+                onSelect={setMechanicName}
+                onAddOption={(val) =>
+                  setMechanicOptions((prev) =>
+                    prev.includes(val) ? prev : [...prev, val]
+                  )
+                }
+              />
+
+              <CreatableDropdown
+                label="Job Card Category"
+                value={category}
+                options={categoryOptions}
+                placeholder="Select or add category..."
+                addLabel="+ Add new category"
+                onSelect={setCategory}
+                onAddOption={(val) =>
+                  setCategoryOptions((prev) =>
+                    prev.includes(val) ? prev : [...prev, val]
+                  )
+                }
+              />
+
+              <CreatableDropdown
+                label="Job Subcategory (Optional)"
+                value={subcategory}
+                options={subcategoryOptions}
+                placeholder="Select or add subcategory..."
+                addLabel="+ Add new subcategory"
+                onSelect={setSubcategory}
+                onAddOption={(val) =>
+                  setSubcategoryOptions((prev) =>
+                    prev.includes(val) ? prev : [...prev, val]
+                  )
+                }
+              />
             </div>
 
             {/* Customer Complaints & Solutions */}
@@ -318,7 +523,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 <button
                   type="button"
                   onClick={addBlankComplaint}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-yellow-400 bg-white px-3 py-1.5 text-sm font-semibold text-black transition hover:bg-yellow-100"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-yellow-400 bg-white px-3 py-1.5 text-xs font-semibold text-black transition hover:bg-yellow-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add Row
@@ -332,7 +537,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                     key={item.complaint}
                     type="button"
                     onClick={() => addQuickComplaint(item)}
-                    className="rounded-full border border-yellow-300 bg-white px-3 py-1 text-[11px] font-bold text-black transition hover:border-yellow-500 hover:bg-yellow-100"
+                    className="rounded-full border border-yellow-300 bg-white px-3 py-1 text-xs font-semibold text-black transition hover:border-yellow-500 hover:bg-yellow-100"
                   >
                     + {item.complaint}
                   </button>
@@ -425,7 +630,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
               <button
                 type="button"
                 onClick={addServiceRow}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-sm font-semibold text-black transition hover:bg-yellow-500 sm:col-span-2"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-xs font-semibold text-black transition hover:bg-yellow-500 sm:col-span-2"
               >
                 <Plus className="h-4 w-4" />
                 Add
@@ -502,7 +707,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-sm font-semibold text-black">
+                <label className="block text-xs font-semibold text-black">
                   Odometer Reading (km)
                 </label>
                 <input
@@ -513,7 +718,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-black">
+                <label className="block text-xs font-semibold text-black">
                   Technician Notes
                 </label>
                 <input
@@ -529,7 +734,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold uppercase text-amber-950">
-                    Ready to Open Digital Job Card
+                    Ready to Open Digital Job Card ({category})
                   </p>
                   <p className="mt-0.5 text-base font-bold text-black">
                     {vehicleReg || "KA-01-Z9-0001"} • {vehicleModel || "Vehicle"} — ₹
