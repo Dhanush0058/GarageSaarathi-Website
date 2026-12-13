@@ -95,15 +95,24 @@ export function ExitPassView() {
   ]);
   const [reg, setReg] = useState("");
   const [customer, setCustomer] = useState("");
+  const [notice, setNotice] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   function issuePass(e: React.FormEvent) {
     e.preventDefault();
-    if (!reg.trim() || !customer.trim()) return;
+    const cleanReg = reg.replace(/[<>]/g, "").trim().toUpperCase();
+    const cleanCustomer = customer.replace(/[<>]/g, "").trim();
+
+    if (!cleanReg || !cleanCustomer) {
+      setNotice({ type: "err", text: "Please enter both Vehicle Reg and Customer Name." });
+      return;
+    }
+
+    const id = `GP-${Math.floor(903 + Math.random() * 90)}`;
     setPasses([
       {
-        id: `GP-${Math.floor(903 + Math.random() * 90)}`,
-        reg: reg.toUpperCase(),
-        customer,
+        id,
+        reg: cleanReg,
+        customer: cleanCustomer,
         billStatus: "Paid",
         guard: "Verified",
       },
@@ -111,6 +120,23 @@ export function ExitPassView() {
     ]);
     setReg("");
     setCustomer("");
+    setNotice({ type: "ok", text: `Gate Pass ${id} issued for ${cleanReg} (${cleanCustomer}).` });
+  }
+
+  function toggleBilling(id: string) {
+    setPasses((prev) =>
+      prev.map((p) =>
+        p.id === id ? { ...p, billStatus: p.billStatus === "Paid" ? "Pending" : "Paid" } : p
+      )
+    );
+  }
+
+  function toggleGuard(id: string) {
+    setPasses((prev) =>
+      prev.map((p) =>
+        p.id === id ? { ...p, guard: p.guard === "Verified" ? "Awaiting" : "Verified" } : p
+      )
+    );
   }
 
   return (
@@ -123,16 +149,42 @@ export function ExitPassView() {
         Security gate verification ensuring no vehicle exits without billing clearance.
       </p>
 
-      <form onSubmit={issuePass} className="mt-4 flex flex-wrap gap-2.5">
-        <input value={reg} onChange={(e) => setReg(e.target.value)} placeholder="Vehicle Reg (KA-01-XX-1234)" className={inputCls} />
-        <input value={customer} onChange={(e) => setCustomer(e.target.value)} placeholder="Customer Name" className={inputCls} />
-        <button type="submit" className={btnGoldCls}><Plus className="h-4 w-4" /> Issue Gate Pass</button>
+      <form onSubmit={issuePass} className="mt-4 flex flex-wrap items-center gap-2.5">
+        <input
+          required
+          value={reg}
+          onChange={(e) => setReg(e.target.value)}
+          placeholder="Vehicle Reg (KA-01-XX-1234)"
+          className={inputCls}
+        />
+        <input
+          required
+          value={customer}
+          onChange={(e) => setCustomer(e.target.value)}
+          placeholder="Customer Name"
+          className={inputCls}
+        />
+        <button type="submit" className={btnGoldCls}>
+          <Plus className="h-4 w-4" /> Issue Gate Pass
+        </button>
       </form>
+
+      {notice && (
+        <div
+          className={`mt-3 rounded-xl border px-3.5 py-2 text-xs font-semibold ${
+            notice.type === "ok"
+              ? "border-yellow-400 bg-yellow-100 text-black"
+              : "border-yellow-500 bg-yellow-50 text-amber-950"
+          }`}
+        >
+          {notice.text}
+        </div>
+      )}
 
       <div className="mt-5 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b-2 border-yellow-300 bg-yellow-100 text-[11px] font-bold uppercase text-black">
+            <tr className="border-b-2 border-yellow-300 bg-yellow-100 text-xs font-bold uppercase text-black">
               <th className="p-3">Pass #</th>
               <th className="p-3">Vehicle</th>
               <th className="p-3">Customer</th>
@@ -146,8 +198,24 @@ export function ExitPassView() {
                 <td className="p-3 font-semibold">{p.id}</td>
                 <td className="p-3 font-bold">{p.reg}</td>
                 <td className="p-3">{p.customer}</td>
-                <td className="p-3"><span className="rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-bold">{p.billStatus}</span></td>
-                <td className="p-3"><span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-xs font-semibold">{p.guard}</span></td>
+                <td className="p-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleBilling(p.id)}
+                    className="rounded-full border border-yellow-300 bg-yellow-100 px-3 py-1 text-xs font-bold text-black hover:bg-yellow-200"
+                  >
+                    {p.billStatus}
+                  </button>
+                </td>
+                <td className="p-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleGuard(p.id)}
+                    className="rounded-full border border-yellow-500 bg-yellow-400 px-3 py-1 text-xs font-semibold text-black hover:bg-yellow-500"
+                  >
+                    {p.guard}
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
