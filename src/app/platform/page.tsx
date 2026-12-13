@@ -295,7 +295,7 @@ export default function PlatformPage() {
           <button
             type="button"
             onClick={() => setActiveTab("dashboard")}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-extrabold transition ${
+            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
               activeTab === "dashboard"
                 ? "bg-yellow-400 text-black shadow-[0_0_18px_rgba(245,197,24,0.45)]"
                 : "text-black hover:bg-yellow-50"
@@ -310,7 +310,7 @@ export default function PlatformPage() {
             <button
               type="button"
               onClick={() => setWorkshopOpen((p) => !p)}
-              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-black uppercase tracking-wider text-amber-950 hover:bg-yellow-50"
+              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-amber-950 hover:bg-yellow-50"
             >
               <span className="flex items-center gap-2">
                 <Wrench className="h-3.5 w-3.5 text-yellow-600" />
@@ -337,7 +337,7 @@ export default function PlatformPage() {
                       onClick={() => setActiveTab(item.key)}
                       className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
                         active
-                          ? "bg-yellow-400 font-extrabold text-black shadow-[0_0_14px_rgba(245,197,24,0.38)]"
+                          ? "bg-yellow-400 font-semibold text-black shadow-[0_0_14px_rgba(245,197,24,0.38)]"
                           : "text-amber-950 hover:bg-yellow-50 hover:text-black"
                       }`}
                     >
@@ -355,7 +355,7 @@ export default function PlatformPage() {
             <button
               type="button"
               onClick={() => setFinanceOpen((p) => !p)}
-              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-black uppercase tracking-wider text-amber-950 hover:bg-yellow-50"
+              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-amber-950 hover:bg-yellow-50"
             >
               <span className="flex items-center gap-2">
                 <Landmark className="h-3.5 w-3.5 text-yellow-600" />
@@ -382,7 +382,7 @@ export default function PlatformPage() {
                       onClick={() => setActiveTab(item.key)}
                       className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
                         active
-                          ? "bg-yellow-400 font-extrabold text-black shadow-[0_0_14px_rgba(245,197,24,0.38)]"
+                          ? "bg-yellow-400 font-semibold text-black shadow-[0_0_14px_rgba(245,197,24,0.38)]"
                           : "text-amber-950 hover:bg-yellow-50 hover:text-black"
                       }`}
                     >
@@ -399,7 +399,7 @@ export default function PlatformPage() {
         {/* Clean Back to Website link */}
         <Link
           href="/"
-          className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-yellow-400 bg-yellow-50 py-2.5 text-xs font-extrabold text-black transition hover:bg-yellow-100"
+          className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-yellow-400 bg-yellow-50 py-2.5 text-xs font-semibold text-black transition hover:bg-yellow-100"
         >
           <Home className="h-3.5 w-3.5 shrink-0" />
           {!sidebarCollapsed && <span>Back to Website</span>}
@@ -417,7 +417,7 @@ export default function PlatformPage() {
               </Link>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-black tracking-tight text-black sm:text-base">
+                  <span className="text-sm font-bold tracking-tight text-black sm:text-base">
                     Z9 Automotive Care Services
                   </span>
                   <Crown className="h-4 w-4 text-yellow-500 drop-shadow-[0_0_6px_rgba(245,197,24,0.6)]" />
@@ -450,7 +450,7 @@ export default function PlatformPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab("build-job")}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-3.5 py-2 text-xs font-extrabold text-black shadow-[0_0_20px_rgba(245,197,24,0.5)] transition hover:-translate-y-0.5 hover:bg-yellow-500"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-3.5 py-2 text-xs font-semibold text-black shadow-[0_0_20px_rgba(245,197,24,0.5)] transition hover:-translate-y-0.5 hover:bg-yellow-500"
               >
                 <Plus className="h-4 w-4" />
                 Build Job Card
@@ -467,11 +467,11 @@ export default function PlatformPage() {
               </button>
 
               <div className="hidden items-center gap-2 rounded-xl border border-yellow-300 bg-yellow-50 px-2.5 py-1.5 sm:flex">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-yellow-400 text-xs font-black text-black">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-yellow-400 text-xs font-bold text-black">
                   Z9
                 </span>
                 <div className="leading-tight">
-                  <p className="text-xs font-extrabold text-black">
+                  <p className="text-xs font-semibold text-black">
                     Workshop Admin
                   </p>
                   <p className="flex items-center gap-1 text-[10px] font-bold text-amber-950">
@@ -493,7 +493,7 @@ export default function PlatformPage() {
                   key={item.key}
                   type="button"
                   onClick={() => setActiveTab(item.key)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                     active
                       ? "border-yellow-500 bg-yellow-400 text-black shadow-[0_0_12px_rgba(245,197,24,0.4)]"
                       : "border-yellow-300 bg-white text-black hover:bg-yellow-50"
@@ -521,48 +521,48 @@ export default function PlatformPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-5 transition hover:-translate-y-0.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-950">
                     Active Job Cards
                   </span>
                   <Wrench className="h-5 w-5 text-yellow-600" />
                 </div>
-                <p className="mt-2.5 text-3xl font-black tracking-tight text-black">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-black">
                   {activeCount}
                 </p>
               </div>
 
               <div className="z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-5 transition hover:-translate-y-0.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-950">
                     Estimated Pipeline
                   </span>
                   <ShoppingBag className="h-5 w-5 text-yellow-600" />
                 </div>
-                <p className="mt-2.5 text-3xl font-black tracking-tight text-black">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-black">
                   ₹{totalRevenue.toLocaleString("en-IN")}
                 </p>
               </div>
 
               <div className="z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-5 transition hover:-translate-y-0.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-950">
                     Ready for Delivery
                   </span>
                   <Users className="h-5 w-5 text-yellow-600" />
                 </div>
-                <p className="mt-2.5 text-3xl font-black tracking-tight text-black">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-black">
                   {readyCount}
                 </p>
               </div>
 
               <div className="rounded-2xl border-2 border-yellow-500 bg-gradient-to-br from-yellow-400 to-yellow-300 p-5 shadow-[0_0_25px_rgba(245,197,24,0.45)] transition hover:-translate-y-0.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-black">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-black">
                     Low-Stock Alerts
                   </span>
                   <Package className="h-5 w-5 text-black" />
                 </div>
-                <p className="mt-2.5 text-3xl font-black tracking-tight text-black">
+                <p className="mt-2.5 text-3xl font-bold tracking-tight text-black">
                   {lowStockCount} Parts
                 </p>
               </div>
@@ -574,7 +574,7 @@ export default function PlatformPage() {
             <section className="z9-card-shadow mt-6 rounded-2xl border border-yellow-300 bg-white p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-black tracking-tight text-black">
+                  <h2 className="text-lg font-bold tracking-tight text-black">
                     Digital Job Cards
                   </h2>
                   <p className="text-xs font-medium text-amber-950">
@@ -582,13 +582,13 @@ export default function PlatformPage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3 py-1 text-xs font-extrabold text-black">
+                  <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3 py-1 text-xs font-semibold text-black">
                     {filteredJobs.length} Records
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveTab("build-job")}
-                    className="inline-flex items-center gap-1 rounded-xl bg-yellow-400 px-3.5 py-1.5 text-xs font-extrabold text-black shadow-[0_0_14px_rgba(245,197,24,0.4)] hover:bg-yellow-500"
+                    className="inline-flex items-center gap-1 rounded-xl bg-yellow-400 px-3.5 py-1.5 text-xs font-semibold text-black shadow-[0_0_14px_rgba(245,197,24,0.4)] hover:bg-yellow-500"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     New Job Card
@@ -599,7 +599,7 @@ export default function PlatformPage() {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[680px] text-left text-sm">
                   <thead>
-                    <tr className="border-b-2 border-yellow-300 bg-yellow-100/90 text-[11px] font-black uppercase tracking-wider text-black">
+                    <tr className="border-b-2 border-yellow-300 bg-yellow-100/90 text-[11px] font-bold uppercase tracking-wider text-black">
                       <th className="rounded-tl-xl p-3.5">Job #</th>
                       <th className="p-3.5">Vehicle</th>
                       <th className="p-3.5">Customer</th>
@@ -615,7 +615,7 @@ export default function PlatformPage() {
                         key={job.id}
                         className="border-b border-yellow-200/80 transition-colors last:border-b-0 hover:bg-yellow-50/70"
                       >
-                        <td className="p-3.5 font-extrabold text-black">
+                        <td className="p-3.5 font-semibold text-black">
                           {job.jobNumber}
                         </td>
                         <td className="p-3.5">
@@ -640,14 +640,14 @@ export default function PlatformPage() {
                         <td className="p-3.5 text-xs font-bold text-amber-950">
                           {job.mechanicName}
                         </td>
-                        <td className="p-3.5 font-extrabold text-black">
+                        <td className="p-3.5 font-semibold text-black">
                           ₹{job.estimatedAmount.toLocaleString("en-IN")}
                         </td>
                         <td className="p-3.5">
                           <button
                             type="button"
                             onClick={() => handleAdvanceStatus(job.id)}
-                            className="rounded-full border border-yellow-500 bg-yellow-400 px-3.5 py-1 text-xs font-extrabold text-black shadow-[0_0_12px_rgba(245,197,24,0.35)] transition hover:bg-yellow-500"
+                            className="rounded-full border border-yellow-500 bg-yellow-400 px-3.5 py-1 text-xs font-semibold text-black shadow-[0_0_12px_rgba(245,197,24,0.35)] transition hover:bg-yellow-500"
                           >
                             {job.status}
                           </button>
@@ -663,7 +663,7 @@ export default function PlatformPage() {
           {/* INVENTORY */}
           {(activeTab === "dashboard" || activeTab === "inventory") && (
             <section className="z9-card-shadow mt-6 rounded-2xl border border-yellow-300 bg-white p-5 sm:p-6">
-              <h2 className="text-lg font-black tracking-tight text-black">
+              <h2 className="text-lg font-bold tracking-tight text-black">
                 Spare Parts Inventory &amp; Low-Stock Alerts
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -683,15 +683,15 @@ export default function PlatformPage() {
                           {part.sku}
                         </span>
                         {isLow && (
-                          <span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-[10px] font-extrabold text-black">
+                          <span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-[10px] font-semibold text-black">
                             LOW STOCK
                           </span>
                         )}
                       </div>
-                      <p className="mt-2.5 text-sm font-extrabold leading-snug text-black">
+                      <p className="mt-2.5 text-sm font-semibold leading-snug text-black">
                         {part.name}
                       </p>
-                      <div className="mt-3 flex items-center justify-between border-t border-yellow-200 pt-2.5 text-xs font-extrabold text-black">
+                      <div className="mt-3 flex items-center justify-between border-t border-yellow-200 pt-2.5 text-xs font-semibold text-black">
                         <span>Qty: {part.stock}</span>
                         <span>₹{part.price}</span>
                       </div>

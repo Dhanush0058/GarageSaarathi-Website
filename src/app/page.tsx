@@ -170,18 +170,18 @@ export default function HomePage() {
         {/* Giant subtle watermarked automotive typography behind car */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[-2%] top-6 hidden select-none text-[110px] font-black uppercase leading-none tracking-tighter text-white/[0.04] lg:block xl:text-[155px]"
+          className="pointer-events-none absolute right-[-2%] top-6 hidden select-none text-[110px] font-bold uppercase leading-none tracking-tighter text-white/[0.04] lg:block xl:text-[155px]"
         >
           Z9 AUTO
         </div>
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-14 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-20">
           <div className="z9-animate-in lg:col-span-5">
-            <div className="inline-flex items-center rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-yellow-300">
+            <div className="inline-flex items-center rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-yellow-300">
               Z9 Automotive • Smart Garage Platform
             </div>
 
-            <h1 className="mt-5 text-4xl font-black leading-[1.06] tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl">
               Garage Management Software for{" "}
               <span className="inline-block rounded-lg bg-yellow-400 px-2.5 py-0.5 text-black">
                 Modern Workshops
@@ -197,14 +197,14 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <Link
                 href="/#free-trial"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 py-3.5 text-sm font-extrabold text-black shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-300 sm:text-base"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 py-3.5 text-sm font-semibold text-black shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-300 sm:text-base"
               >
                 Start 7-Day Free Trial
                 <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
               </Link>
               <Link
                 href="/platform"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-yellow-400/70 bg-transparent px-6 py-3.5 text-sm font-extrabold text-yellow-300 transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-400/10 sm:text-base"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-yellow-400/70 bg-transparent px-6 py-3.5 text-sm font-semibold text-yellow-300 transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-400/10 sm:text-base"
               >
                 Open Z9 Web Platform
               </Link>
@@ -229,7 +229,7 @@ export default function HomePage() {
               { value: "24/7 Cloud", label: "Real-Time Sync" },
             ].map((spec) => (
               <div key={spec.label} className="px-4 py-4 text-center sm:py-5">
-                <p className="text-lg font-black tracking-tight text-white sm:text-xl">
+                <p className="text-lg font-bold tracking-tight text-white sm:text-xl">
                   {spec.value}
                 </p>
                 <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
@@ -245,10 +245,10 @@ export default function HomePage() {
       <section id="features" className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full border border-yellow-400 bg-yellow-100 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-black">
+            <span className="inline-block rounded-full border border-yellow-400 bg-yellow-100 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-black">
               Core Platform Modules
             </span>
-            <h2 className="mt-4 text-3xl font-black tracking-tight text-black sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-black sm:text-4xl">
               All-in-One Garage Management Software for Your Workshop
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-amber-950">
@@ -266,7 +266,7 @@ export default function HomePage() {
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-yellow-500/30 bg-yellow-400 text-black transition-transform duration-200 group-hover:scale-105">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <h3 className="mt-5 text-lg font-extrabold tracking-tight text-black">
+                    <h3 className="mt-5 text-lg font-semibold tracking-tight text-black">
                       {feat.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-amber-950">
@@ -287,7 +287,7 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-black tracking-tight text-black sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
               Garage Software Built for Every Type of Automotive Workshop
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-amber-950">
@@ -305,7 +305,7 @@ export default function HomePage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-yellow-400 text-black shadow-2xs">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <p className="mt-3.5 text-sm font-extrabold tracking-tight text-black">
+                    <p className="mt-3.5 text-sm font-semibold tracking-tight text-black">
                       {wt.name}
                     </p>
                   </div>
@@ -320,7 +320,7 @@ export default function HomePage() {
       <section id="comparison" className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-black tracking-tight text-black sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
               Replace Manual Garage Work with a Digital Management System
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-amber-950">
@@ -331,7 +331,7 @@ export default function HomePage() {
 
           <Reveal className="mt-12">
             <div className="z9-card-shadow overflow-hidden rounded-2xl border-2 border-yellow-400 bg-white">
-              <div className="grid grid-cols-1 border-b-2 border-yellow-400 bg-yellow-400 text-xs font-black uppercase tracking-wider text-black md:grid-cols-3">
+              <div className="grid grid-cols-1 border-b-2 border-yellow-400 bg-yellow-400 text-xs font-bold uppercase tracking-wider text-black md:grid-cols-3">
                 <div className="p-4 sm:px-6">Operational Area</div>
                 <div className="p-4 sm:px-6">The Manual Way</div>
                 <div className="p-4 sm:px-6">The Z9 Automotive Way</div>
@@ -341,7 +341,7 @@ export default function HomePage() {
                   key={row.area}
                   className="grid grid-cols-1 border-b border-yellow-200 transition-colors last:border-b-0 hover:bg-yellow-50/40 md:grid-cols-3"
                 >
-                  <div className="p-4 font-extrabold tracking-tight text-black sm:px-6">
+                  <div className="p-4 font-semibold tracking-tight text-black sm:px-6">
                     {row.area}
                   </div>
                   <div className="bg-yellow-50/50 p-4 text-sm leading-relaxed text-amber-950 sm:px-6">
@@ -368,7 +368,7 @@ export default function HomePage() {
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-400 text-black">
                 <GitBranch className="h-6 w-6" />
               </div>
-              <h3 className="mt-5 text-xl font-black tracking-tight text-black">
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-black">
                 Multi-Branch Centralized Control
               </h3>
               <ul className="mt-4 space-y-3 text-sm font-semibold text-amber-950">
@@ -390,7 +390,7 @@ export default function HomePage() {
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-400 text-black">
                 <MessageSquare className="h-6 w-6" />
               </div>
-              <h3 className="mt-5 text-xl font-black tracking-tight text-black">
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-black">
                 WhatsApp Alerts &amp; Retention
               </h3>
               <ul className="mt-4 space-y-3 text-sm font-semibold text-amber-950">
@@ -412,7 +412,7 @@ export default function HomePage() {
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-400 text-black">
                 <ShieldCheck className="h-6 w-6" />
               </div>
-              <h3 className="mt-5 text-xl font-black tracking-tight text-black">
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-black">
                 Finance, Payroll &amp; CA Access
               </h3>
               <ul className="mt-4 space-y-3 text-sm font-semibold text-amber-950">
@@ -435,10 +435,10 @@ export default function HomePage() {
       <section id="pricing" className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full border border-yellow-400 bg-yellow-100 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-black">
+            <span className="inline-block rounded-full border border-yellow-400 bg-yellow-100 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-black">
               Simple Annual Pricing
             </span>
-            <h2 className="mt-4 text-3xl font-black tracking-tight text-black sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-black sm:text-4xl">
               Start with a 7-Day Free Trial
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-amber-950">
@@ -459,17 +459,17 @@ export default function HomePage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-xl font-black tracking-tight text-black">
+                      <h3 className="text-xl font-bold tracking-tight text-black">
                         {plan.name}
                       </h3>
                       {plan.featured && (
-                        <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-black shadow-2xs">
+                        <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-black shadow-2xs">
                           Most Popular
                         </span>
                       )}
                     </div>
                     <div className="mt-5 flex items-baseline gap-1.5">
-                      <span className="text-4xl font-black tracking-tight text-black">
+                      <span className="text-4xl font-bold tracking-tight text-black">
                         {plan.price}
                       </span>
                       <span className="text-sm font-bold text-amber-950">
@@ -494,7 +494,7 @@ export default function HomePage() {
 
                   <Link
                     href="/#free-trial"
-                    className={`mt-8 block rounded-xl px-5 py-3.5 text-center text-sm font-extrabold transition-all duration-150 ${
+                    className={`mt-8 block rounded-xl px-5 py-3.5 text-center text-sm font-semibold transition-all duration-150 ${
                       plan.featured
                         ? "bg-white text-black shadow-xs hover:bg-yellow-50"
                         : "bg-yellow-400 text-black shadow-xs hover:bg-yellow-500"
@@ -516,7 +516,7 @@ export default function HomePage() {
       >
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <Reveal>
-            <h2 className="text-3xl font-black tracking-tight text-black">
+            <h2 className="text-3xl font-bold tracking-tight text-black">
               Frequently Asked Questions
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-amber-950">

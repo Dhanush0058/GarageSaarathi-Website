@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { DualDatabaseProvider } from "@/lib/convex/provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -31,7 +33,7 @@ export default function RootLayout({
       className="bg-white text-black"
     >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-white text-black antialiased`}
+        className={`${inter.variable} ${jetbrainsMono.variable} min-h-screen bg-white font-sans text-black antialiased`}
       >
         <DualDatabaseProvider>{children}</DualDatabaseProvider>
       </body>

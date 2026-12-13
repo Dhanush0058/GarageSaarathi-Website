@@ -15,14 +15,14 @@ export function Footer() {
               management platform built for modern car, bike, EV, and
               multi-branch automotive workshops.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400 bg-white px-3.5 py-1.5 text-xs font-extrabold text-black shadow-2xs">
+            <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400 bg-white px-3.5 py-1.5 text-xs font-semibold text-black shadow-2xs">
               <ShieldCheck className="h-4 w-4 text-yellow-600" />
               Cloud-Synced &amp; Enterprise Secure
             </div>
           </div>
 
           <div>
-            <h3 className="text-xs font-black uppercase tracking-widest text-black">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-black">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm font-semibold text-amber-950">
@@ -55,7 +55,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-black uppercase tracking-widest text-black">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-black">
               Core Modules
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm font-medium text-amber-950">
@@ -69,7 +69,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-black uppercase tracking-widest text-black">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-black">
               Contact Z9 Automotive
             </h3>
             <ul className="mt-4 space-y-3.5 text-sm font-medium text-amber-950">

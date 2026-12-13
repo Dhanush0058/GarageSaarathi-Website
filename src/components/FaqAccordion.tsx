@@ -48,7 +48,7 @@ export function FaqAccordion() {
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
             >
-              <span className="text-base font-extrabold tracking-tight text-black">
+              <span className="text-base font-semibold tracking-tight text-black">
                 {item.q}
               </span>
               <span

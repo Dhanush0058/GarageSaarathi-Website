@@ -49,7 +49,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/#free-trial"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-5 py-2.5 text-sm font-extrabold text-black shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-500 hover:shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-5 py-2.5 text-sm font-semibold text-black shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-500 hover:shadow-sm"
           >
             Start 7-Day Free Trial
             <ArrowRight className="h-4 w-4" />
@@ -90,7 +90,7 @@ export function Navbar() {
               <Link
                 href="/#free-trial"
                 onClick={() => setOpen(false)}
-                className="rounded-xl bg-yellow-400 px-4 py-2.5 text-center text-sm font-extrabold text-black transition hover:bg-yellow-500"
+                className="rounded-xl bg-yellow-400 px-4 py-2.5 text-center text-sm font-semibold text-black transition hover:bg-yellow-500"
               >
                 Start 7-Day Free Trial
               </Link>

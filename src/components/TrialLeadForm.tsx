@@ -62,11 +62,11 @@ export function TrialLeadForm() {
 
   return (
     <div className="z9-card-shadow rounded-2xl border-2 border-yellow-400 bg-white p-6 sm:p-8">
-      <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300 bg-yellow-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-yellow-800">
+      <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300 bg-yellow-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-800">
         <Shield className="h-3.5 w-3.5 text-yellow-600" />
         7-Day Free Trial • No Credit Card Required
       </div>
-      <h3 className="mt-3 text-2xl font-black tracking-tight text-black">
+      <h3 className="mt-3 text-2xl font-bold tracking-tight text-black">
         Start Your Z9 Automotive Free Trial
       </h3>
       <p className="mt-1.5 text-sm leading-relaxed text-amber-950">
@@ -76,7 +76,7 @@ export function TrialLeadForm() {
       {status === "success" ? (
         <div className="mt-6 rounded-2xl border-2 border-yellow-400 bg-yellow-50 p-6 text-center">
           <CheckCircle2 className="mx-auto h-10 w-10 text-yellow-600" />
-          <p className="mt-3 text-lg font-extrabold text-black">{message}</p>
+          <p className="mt-3 text-lg font-semibold text-black">{message}</p>
           <p className="mt-1 text-sm text-amber-950">
             Our Z9 Automotive onboarding specialist will contact you shortly.
           </p>
@@ -84,7 +84,7 @@ export function TrialLeadForm() {
       ) : (
         <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wide text-black">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-black">
               Your Full Name *
             </label>
             <input
@@ -98,7 +98,7 @@ export function TrialLeadForm() {
             />
           </div>
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wide text-black">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-black">
               Garage / Workshop Name *
             </label>
             <input
@@ -112,7 +112,7 @@ export function TrialLeadForm() {
             />
           </div>
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wide text-black">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-black">
               Phone / WhatsApp *
             </label>
             <input
@@ -125,7 +125,7 @@ export function TrialLeadForm() {
             />
           </div>
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wide text-black">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-black">
               Email (Optional)
             </label>
             <input
@@ -137,7 +137,7 @@ export function TrialLeadForm() {
             />
           </div>
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wide text-black">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-black">
               Workshop Type *
             </label>
             <select
@@ -153,7 +153,7 @@ export function TrialLeadForm() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wide text-black">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-black">
               City *
             </label>
             <input
@@ -177,7 +177,7 @@ export function TrialLeadForm() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 py-3.5 text-base font-extrabold text-black shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-500 hover:shadow-md disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 py-3.5 text-base font-semibold text-black shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-500 hover:shadow-md disabled:opacity-60"
             >
               {status === "submitting" ? "Submitting..." : "Activate 7-Day Free Trial"}
               <ArrowRight className="h-5 w-5" />

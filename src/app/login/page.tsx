@@ -53,11 +53,11 @@ export default function LoginPage() {
           >
             <Z9Logo size="md" variant="on-white" />
           </Link>
-          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-yellow-400 bg-yellow-100 px-3.5 py-1 text-xs font-extrabold text-black">
+          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-yellow-400 bg-yellow-100 px-3.5 py-1 text-xs font-semibold text-black">
             <ShieldCheck className="h-3.5 w-3.5 text-yellow-700" />
             Secure Workshop Access
           </span>
-          <h1 className="mt-4 text-2xl font-black tracking-tight text-black">
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-black">
             {mode === "login"
               ? "Sign in to Z9 Platform"
               : "Create Workshop Account"}
@@ -71,7 +71,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setMode("login")}
-            className={`rounded-lg py-2 text-xs font-extrabold transition ${
+            className={`rounded-lg py-2 text-xs font-semibold transition ${
               mode === "login"
                 ? "bg-yellow-400 text-black shadow-2xs"
                 : "text-amber-950 hover:text-black"
@@ -82,7 +82,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setMode("signup")}
-            className={`rounded-lg py-2 text-xs font-extrabold transition ${
+            className={`rounded-lg py-2 text-xs font-semibold transition ${
               mode === "signup"
                 ? "bg-yellow-400 text-black shadow-2xs"
                 : "text-amber-950 hover:text-black"
@@ -94,7 +94,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wide text-black">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-black">
               Work Email
             </label>
             <div className="relative mt-1.5">
@@ -111,7 +111,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wide text-black">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-black">
               Password
             </label>
             <div className="relative mt-1.5">
@@ -137,7 +137,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-400 px-5 py-3.5 text-sm font-extrabold text-black shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-500 hover:shadow-md disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-400 px-5 py-3.5 text-sm font-semibold text-black shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-yellow-500 hover:shadow-md disabled:opacity-60"
           >
             {loading
               ? "Authenticating..."
@@ -151,7 +151,7 @@ export default function LoginPage() {
         <div className="mt-6 border-t border-yellow-200 pt-4 text-center">
           <Link
             href="/platform"
-            className="text-xs font-extrabold text-yellow-700 underline transition hover:text-black"
+            className="text-xs font-semibold text-yellow-700 underline transition hover:text-black"
           >
             Preview Z9 Automotive Platform Console →
           </Link>

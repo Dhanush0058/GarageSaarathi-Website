@@ -22,7 +22,7 @@ import {
 const cardCls =
   "z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-5 sm:p-6";
 const btnGoldCls =
-  "inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-xs font-extrabold text-black shadow-[0_0_14px_rgba(245,197,24,0.4)] transition hover:bg-yellow-500";
+  "inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-xs font-semibold text-black shadow-[0_0_14px_rgba(245,197,24,0.4)] transition hover:bg-yellow-500";
 const inputCls =
   "rounded-xl border border-yellow-300 bg-white px-3 py-2 text-xs font-semibold text-black outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200";
 
@@ -51,7 +51,7 @@ export function ServiceMonitoringView() {
     <div className={cardCls}>
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-black text-black">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-black">
             <Activity className="h-5 w-5 text-yellow-600" />
             Live Bay &amp; Service Monitoring
           </h2>
@@ -59,7 +59,7 @@ export function ServiceMonitoringView() {
             Real-time workshop bay occupancy. Click any stage pill to update progress.
           </p>
         </div>
-        <span className="rounded-full bg-yellow-400 px-3 py-1 text-xs font-extrabold text-black">
+        <span className="rounded-full bg-yellow-400 px-3 py-1 text-xs font-semibold text-black">
           4 / 4 Bays Active
         </span>
       </div>
@@ -68,15 +68,15 @@ export function ServiceMonitoringView() {
         {bays.map((b, idx) => (
           <div key={b.bay} className="rounded-2xl border border-yellow-300 bg-yellow-50/40 p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black uppercase text-black">{b.bay}</span>
+              <span className="text-xs font-bold uppercase text-black">{b.bay}</span>
               <span className="text-[11px] font-bold text-amber-950">{b.elapsed}</span>
             </div>
-            <p className="mt-2 text-sm font-extrabold text-black">{b.vehicle}</p>
+            <p className="mt-2 text-sm font-semibold text-black">{b.vehicle}</p>
             <p className="mt-0.5 text-xs font-medium text-amber-950">Tech: {b.tech}</p>
             <button
               type="button"
               onClick={() => cycleStage(idx)}
-              className="mt-3 w-full rounded-xl border border-yellow-500 bg-yellow-400 px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-yellow-500"
+              className="mt-3 w-full rounded-xl border border-yellow-500 bg-yellow-400 px-3 py-1.5 text-xs font-semibold text-black transition hover:bg-yellow-500"
             >
               {b.stage}
             </button>
@@ -115,7 +115,7 @@ export function ExitPassView() {
 
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <ShieldCheck className="h-5 w-5 text-yellow-600" />
         Digital Vehicle Exit Pass
       </h2>
@@ -132,7 +132,7 @@ export function ExitPassView() {
       <div className="mt-5 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b-2 border-yellow-300 bg-yellow-100 text-[11px] font-black uppercase text-black">
+            <tr className="border-b-2 border-yellow-300 bg-yellow-100 text-[11px] font-bold uppercase text-black">
               <th className="p-3">Pass #</th>
               <th className="p-3">Vehicle</th>
               <th className="p-3">Customer</th>
@@ -143,11 +143,11 @@ export function ExitPassView() {
           <tbody>
             {passes.map((p) => (
               <tr key={p.id} className="border-b border-yellow-200 last:border-b-0">
-                <td className="p-3 font-extrabold">{p.id}</td>
+                <td className="p-3 font-semibold">{p.id}</td>
                 <td className="p-3 font-bold">{p.reg}</td>
                 <td className="p-3">{p.customer}</td>
                 <td className="p-3"><span className="rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-bold">{p.billStatus}</span></td>
-                <td className="p-3"><span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-xs font-extrabold">{p.guard}</span></td>
+                <td className="p-3"><span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-xs font-semibold">{p.guard}</span></td>
               </tr>
             ))}
           </tbody>
@@ -175,7 +175,7 @@ export function TestDrivesView() {
 
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <Gauge className="h-5 w-5 text-yellow-600" />
         Road Test &amp; Test Drive Log
       </h2>
@@ -189,7 +189,7 @@ export function TestDrivesView() {
           <div key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-yellow-200 bg-yellow-50/40 px-4 py-3 text-xs">
             <div><strong className="text-sm text-black">{l.reg}</strong> • Driver: {l.driver}</div>
             <div className="font-semibold text-amber-950">Out: {l.odoOut} → In: {l.odoIn}</div>
-            <span className="rounded-full bg-yellow-400 px-3 py-1 font-extrabold text-black">{l.result}</span>
+            <span className="rounded-full bg-yellow-400 px-3 py-1 font-semibold text-black">{l.result}</span>
           </div>
         ))}
       </div>
@@ -213,7 +213,7 @@ export function AppointmentsView() {
 
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <CalendarCheck className="h-5 w-5 text-yellow-600" />
         Appointments &amp; Pickup-Drop Schedule
       </h2>
@@ -221,7 +221,7 @@ export function AppointmentsView() {
         {items.map((a, idx) => (
           <div key={idx} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-yellow-300 bg-white px-4 py-3">
             <div>
-              <p className="text-sm font-extrabold text-black">{a.time} — {a.customer}</p>
+              <p className="text-sm font-semibold text-black">{a.time} — {a.customer}</p>
               <p className="text-xs text-amber-950">{a.vehicle} • {a.mode}</p>
             </div>
             <button type="button" onClick={() => toggleStatus(idx)} className={btnGoldCls}>
@@ -244,15 +244,15 @@ export function VehiclesView() {
   ];
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <Car className="h-5 w-5 text-yellow-600" />
         Registered Vehicle Directory
       </h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {vehicles.map((v) => (
           <div key={v.reg} className="rounded-2xl border border-yellow-300 bg-yellow-50/40 p-4">
-            <span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-[11px] font-extrabold text-black">{v.fuel}</span>
-            <p className="mt-2.5 text-sm font-black text-black">{v.reg}</p>
+            <span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-[11px] font-semibold text-black">{v.fuel}</span>
+            <p className="mt-2.5 text-sm font-bold text-black">{v.reg}</p>
             <p className="text-xs font-bold text-amber-950">{v.model}</p>
             <div className="mt-3 border-t border-yellow-200 pt-2 text-xs font-semibold text-black">
               <p>Owner: {v.owner}</p>
@@ -286,7 +286,7 @@ export function InspectionsView() {
 
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <ClipboardCheck className="h-5 w-5 text-yellow-600" />
         Digital Vehicle Inspection (DVI) Checklist
       </h2>
@@ -294,11 +294,11 @@ export function InspectionsView() {
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {checks.map((c, idx) => (
           <div key={c.part} className="flex items-center justify-between rounded-xl border border-yellow-300 bg-white px-4 py-3">
-            <span className="text-xs font-extrabold text-black">{c.part}</span>
+            <span className="text-xs font-semibold text-black">{c.part}</span>
             <button
               type="button"
               onClick={() => cycle(idx)}
-              className={`rounded-full px-3 py-1 text-xs font-extrabold ${
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${
                 c.state === "Pass"
                   ? "border border-yellow-400 bg-yellow-100 text-black"
                   : c.state === "Attention"
@@ -335,7 +335,7 @@ export function ServicesCatalogView() {
 
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <Wrench className="h-5 w-5 text-yellow-600" />
         Workshop Services &amp; Rate Card
       </h2>
@@ -348,10 +348,10 @@ export function ServicesCatalogView() {
         {catalog.map((s, i) => (
           <div key={i} className="flex items-center justify-between rounded-xl border border-yellow-300 bg-yellow-50/40 px-4 py-3">
             <div>
-              <p className="text-sm font-extrabold text-black">{s.name}</p>
+              <p className="text-sm font-semibold text-black">{s.name}</p>
               <p className="text-xs text-amber-950">{s.cat} • Est. {s.hrs}</p>
             </div>
-            <span className="text-sm font-black text-black">₹{s.price.toLocaleString("en-IN")}</span>
+            <span className="text-sm font-bold text-black">₹{s.price.toLocaleString("en-IN")}</span>
           </div>
         ))}
       </div>
@@ -369,7 +369,7 @@ export function MediaGalleryView() {
   ];
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <ImageIcon className="h-5 w-5 text-yellow-600" />
         Before &amp; After Inspection Media Gallery
       </h2>
@@ -379,10 +379,10 @@ export function MediaGalleryView() {
             <div className="flex h-28 items-center justify-center rounded-xl border border-dashed border-yellow-400 bg-white">
               <ImageIcon className="h-8 w-8 text-yellow-500" />
             </div>
-            <span className="mt-3 inline-block rounded-full bg-yellow-400 px-2.5 py-0.5 text-[10px] font-extrabold text-black">
+            <span className="mt-3 inline-block rounded-full bg-yellow-400 px-2.5 py-0.5 text-[10px] font-semibold text-black">
               {m.tag} • {m.job}
             </span>
-            <p className="mt-1.5 text-xs font-extrabold text-black">{m.title}</p>
+            <p className="mt-1.5 text-xs font-semibold text-black">{m.title}</p>
           </div>
         ))}
       </div>
@@ -399,20 +399,20 @@ export function PaymentsView() {
   ];
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <Wallet className="h-5 w-5 text-yellow-600" />
         Payments &amp; Daily Finance Ledger
       </h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-yellow-300 bg-yellow-50 p-4"><p className="text-xs font-bold text-amber-950">Today&apos;s UPI / Card</p><p className="text-2xl font-black">₹9,100</p></div>
-        <div className="rounded-xl border border-yellow-300 bg-yellow-50 p-4"><p className="text-xs font-bold text-amber-950">Cash Drawer</p><p className="text-2xl font-black">₹2,450</p></div>
-        <div className="rounded-xl border border-yellow-400 bg-yellow-400 p-4"><p className="text-xs font-bold text-black">Pending Receivables</p><p className="text-2xl font-black">₹18,000</p></div>
+        <div className="rounded-xl border border-yellow-300 bg-yellow-50 p-4"><p className="text-xs font-bold text-amber-950">Today&apos;s UPI / Card</p><p className="text-2xl font-bold">₹9,100</p></div>
+        <div className="rounded-xl border border-yellow-300 bg-yellow-50 p-4"><p className="text-xs font-bold text-amber-950">Cash Drawer</p><p className="text-2xl font-bold">₹2,450</p></div>
+        <div className="rounded-xl border border-yellow-400 bg-yellow-400 p-4"><p className="text-xs font-bold text-black">Pending Receivables</p><p className="text-2xl font-bold">₹18,000</p></div>
       </div>
       <div className="mt-4 space-y-2">
         {txns.map((t) => (
           <div key={t.id} className="flex items-center justify-between rounded-xl border border-yellow-200 px-4 py-3 text-xs font-bold">
             <span>{t.id} • {t.job} ({t.mode})</span>
-            <span className="font-black">₹{t.amount.toLocaleString("en-IN")} • {t.status}</span>
+            <span className="font-bold">₹{t.amount.toLocaleString("en-IN")} • {t.status}</span>
           </div>
         ))}
       </div>
@@ -429,7 +429,7 @@ export function LoansView() {
 
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <Landmark className="h-5 w-5 text-yellow-600" />
         Customer Credit &amp; Loans Tracker
       </h2>
@@ -437,7 +437,7 @@ export function LoansView() {
         {accounts.map((a, idx) => (
           <div key={idx} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-yellow-300 bg-white px-4 py-3">
             <div>
-              <p className="text-sm font-extrabold text-black">{a.party}</p>
+              <p className="text-sm font-semibold text-black">{a.party}</p>
               <p className="text-xs text-amber-950">Due: ₹{a.due.toLocaleString("en-IN")} • By {a.dueDate}</p>
             </div>
             <button
@@ -481,7 +481,7 @@ export function GstBillingView() {
     <div className={cardCls}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-black text-black">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-black">
             <FileSpreadsheet className="h-5 w-5 text-yellow-600" />
             GST Billing &amp; CA Export Center
           </h2>
@@ -494,7 +494,7 @@ export function GstBillingView() {
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b-2 border-yellow-300 bg-yellow-100 text-[11px] font-black uppercase">
+            <tr className="border-b-2 border-yellow-300 bg-yellow-100 text-[11px] font-bold uppercase">
               <th className="p-3">Invoice #</th>
               <th className="p-3">Job #</th>
               <th className="p-3">Taxable</th>
@@ -505,11 +505,11 @@ export function GstBillingView() {
           <tbody>
             {invoices.map((i) => (
               <tr key={i.inv} className="border-b border-yellow-200 last:border-b-0">
-                <td className="p-3 font-extrabold">{i.inv}</td>
+                <td className="p-3 font-semibold">{i.inv}</td>
                 <td className="p-3">{i.job}</td>
                 <td className="p-3">₹{i.subtotal.toLocaleString("en-IN")}</td>
                 <td className="p-3">₹{i.gst.toLocaleString("en-IN")}</td>
-                <td className="p-3 font-black">₹{i.total.toLocaleString("en-IN")}</td>
+                <td className="p-3 font-bold">₹{i.total.toLocaleString("en-IN")}</td>
               </tr>
             ))}
           </tbody>
@@ -529,7 +529,7 @@ export function WhatsAppAlertsView() {
 
   return (
     <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-black text-black">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
         <BellRing className="h-5 w-5 text-yellow-600" />
         Automated WhatsApp Service Alerts
       </h2>
@@ -537,7 +537,7 @@ export function WhatsAppAlertsView() {
         {alerts.map((a, idx) => (
           <div key={idx} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-yellow-300 bg-white px-4 py-3">
             <div>
-              <p className="text-sm font-extrabold text-black">{a.customer}</p>
+              <p className="text-sm font-semibold text-black">{a.customer}</p>
               <p className="text-xs text-amber-950">{a.type}</p>
             </div>
             <button
