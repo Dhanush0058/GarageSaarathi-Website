@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Calendar,
   CalendarCheck,
+  Check,
+  ChevronDown,
   Clock,
   List,
   Plus,
@@ -78,8 +80,36 @@ const STATUS_FLOW: BookingStatus[] = [
   "Completed",
 ];
 
+const INITIAL_VEHICLE_SUGGESTIONS = [
+  "Hyundai Creta SX • KA-01-MN-4421",
+  "Tata Nexon EV Max • MH-12-EV-9012",
+  "Royal Enfield Bullet 350 • TG-06-BB-0220",
+  "Royal Enfield Hunter 350 • TG-09-BD-5623",
+  "Honda City • KA-03-MM-2211",
+  "Kia Seltos • KA-05-JK-8841",
+  "MG ZS EV • KA-01-EV-3009",
+  "Maruti Suzuki Swift • TN-09-CD-7740",
+];
+
 export function AppointmentsModule() {
   const [items, setItems] = useState<AppointmentItem[]>(INITIAL_APPOINTMENTS);
+  const [vehicleOptions, setVehicleOptions] = useState<string[]>(INITIAL_VEHICLE_SUGGESTIONS);
+  const [vehicleDropdownOpen, setVehicleDropdownOpen] = useState(false);
+  const [vehicleQuery, setVehicleQuery] = useState("");
+  const vehicleDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onOutside(e: MouseEvent) {
+      if (
+        vehicleDropdownRef.current &&
+        !vehicleDropdownRef.current.contains(e.target as Node)
+      ) {
+        setVehicleDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
   const [view, setView] = useState<"calendar" | "list">("calendar");
   const [typeFilter, setTypeFilter] = useState<"ALL" | BookingType>("ALL");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -351,7 +381,83 @@ export function AppointmentsModule() {
             <form onSubmit={handleBook} className="mt-4 space-y-3">
               <input required value={customer} onChange={(e) => setCustomer(e.target.value)} placeholder="Customer Name *" className="w-full rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
               <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone / WhatsApp" className="w-full rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
-              <input required value={vehicle} onChange={(e) => setVehicle(e.target.value)} placeholder="Vehicle (e.g. Hyundai Creta • KA-01-XX-1234) *" className="w-full rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
+              {/* Searchable Creatable Vehicle Dropdown */}
+              <div ref={vehicleDropdownRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setVehicleDropdownOpen((p) => !p)}
+                  className="flex w-full items-center justify-between rounded-xl border border-yellow-300 bg-white px-3 py-2 text-left text-sm font-medium text-black outline-none focus:border-yellow-500"
+                >
+                  <span className={vehicle ? "text-black" : "text-amber-950/60"}>
+                    {vehicle || "Select or add vehicle *"}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-yellow-600 transition-transform ${
+                      vehicleDropdownOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {vehicleDropdownOpen && (
+                  <div className="z9-card-shadow absolute left-0 right-0 z-50 mt-1 overflow-hidden rounded-xl border-2 border-yellow-400 bg-white">
+                    <div className="flex items-center gap-2 border-b border-yellow-200 bg-yellow-50/70 px-3 py-2">
+                      <Search className="h-3.5 w-3.5 text-yellow-600" />
+                      <input
+                        type="text"
+                        autoFocus
+                        value={vehicleQuery}
+                        onChange={(e) => setVehicleQuery(e.target.value.replace(/[<>]/g, ""))}
+                        placeholder="Search vehicle or type new..."
+                        className="w-full bg-transparent text-sm outline-none"
+                      />
+                    </div>
+                    <div className="max-h-40 overflow-y-auto py-1">
+                      {vehicleOptions
+                        .filter((opt) =>
+                          opt.toLowerCase().includes(vehicleQuery.trim().toLowerCase())
+                        )
+                        .map((opt) => (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => {
+                              setVehicle(opt);
+                              setVehicleQuery("");
+                              setVehicleDropdownOpen(false);
+                            }}
+                            className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs font-semibold hover:bg-yellow-50 ${
+                              opt === vehicle ? "bg-yellow-100" : ""
+                            }`}
+                          >
+                            <span>{opt}</span>
+                            {opt === vehicle && <Check className="h-3.5 w-3.5 text-yellow-700" />}
+                          </button>
+                        ))}
+                    </div>
+                    {vehicleQuery.trim() &&
+                      !vehicleOptions.some(
+                        (o) => o.toLowerCase() === vehicleQuery.trim().toLowerCase()
+                      ) && (
+                        <div className="border-t border-yellow-200 bg-yellow-50 p-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const val = vehicleQuery.trim();
+                              setVehicleOptions((prev) => [val, ...prev]);
+                              setVehicle(val);
+                              setVehicleQuery("");
+                              setVehicleDropdownOpen(false);
+                            }}
+                            className="flex w-full items-center gap-1.5 rounded-lg bg-yellow-400 px-3 py-1.5 text-xs font-semibold text-black hover:bg-yellow-500"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            + Add new vehicle: &ldquo;{vehicleQuery.trim()}&rdquo;
+                          </button>
+                        </div>
+                      )}
+                  </div>
+                )}
+              </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <input type="number" min={1} max={31} value={day} onChange={(e) => setDay(e.target.value)} placeholder="Dec Day (1-31)" className="rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
                 <input value={time} onChange={(e) => setTime(e.target.value)} placeholder="Time (e.g. 11:30 AM)" className="rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
