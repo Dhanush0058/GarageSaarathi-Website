@@ -10,7 +10,9 @@ import {
   List,
   Plus,
   Search,
+  Send,
   Truck,
+  User,
   Wrench,
   X,
 } from "lucide-react";
@@ -33,42 +35,55 @@ interface AppointmentItem {
   vehicle: string;
   type: BookingType;
   pickup: boolean;
+  drop: boolean;
   status: BookingStatus;
+  bookedBy?: string;
+  source?: string;
+  note?: string;
 }
 
 const INITIAL_APPOINTMENTS: AppointmentItem[] = [
   {
     id: "a1",
     day: 13,
-    time: "10:30 AM",
+    time: "10:00 AM - 11:00 AM",
     customer: "Sneha Iyer",
     phone: "+91 98450 22110",
     vehicle: "Honda City • KA-03-MM-2211",
     type: "RJC",
     pickup: true,
+    drop: true,
     status: "Confirmed",
+    bookedBy: "Workshop Admin (You)",
+    source: "Walk-in",
   },
   {
     id: "a2",
     day: 13,
-    time: "01:00 PM",
+    time: "01:00 PM - 02:00 PM",
     customer: "Dev Patel",
     phone: "+91 98220 88410",
     vehicle: "Kia Seltos • KA-05-JK-8841",
     type: "RJC",
     pickup: false,
+    drop: false,
     status: "Scheduled",
+    bookedBy: "Vikram S.",
+    source: "Referral",
   },
   {
     id: "a3",
     day: 15,
-    time: "04:15 PM",
+    time: "04:00 PM - 05:00 PM",
     customer: "Neha Verma",
     phone: "+91 99100 30091",
     vehicle: "MG ZS EV • KA-01-EV-3009",
     type: "AJC",
     pickup: true,
+    drop: false,
     status: "In-Progress",
+    bookedBy: "Workshop Admin (You)",
+    source: "Instagram",
   },
 ];
 
@@ -78,6 +93,15 @@ const STATUS_FLOW: BookingStatus[] = [
   "Arrived",
   "In-Progress",
   "Completed",
+];
+
+const INITIAL_CUSTOMERS = [
+  "Sneha Iyer (+91 98450 22110)",
+  "Dev Patel (+91 98220 88410)",
+  "Neha Verma (+91 99100 30091)",
+  "Arjun Mehta (+91 98450 11223)",
+  "Priya Nair (+91 98220 33445)",
+  "Rohan Sharma (+91 99100 55667)",
 ];
 
 const INITIAL_VEHICLE_SUGGESTIONS = [
@@ -91,25 +115,141 @@ const INITIAL_VEHICLE_SUGGESTIONS = [
   "Maruti Suzuki Swift • TN-09-CD-7740",
 ];
 
-export function AppointmentsModule() {
-  const [items, setItems] = useState<AppointmentItem[]>(INITIAL_APPOINTMENTS);
-  const [vehicleOptions, setVehicleOptions] = useState<string[]>(INITIAL_VEHICLE_SUGGESTIONS);
-  const [vehicleDropdownOpen, setVehicleDropdownOpen] = useState(false);
-  const [vehicleQuery, setVehicleQuery] = useState("");
-  const vehicleDropdownRef = useRef<HTMLDivElement>(null);
+const TIME_SLOTS = [
+  "08:00 AM - 09:00 AM",
+  "09:00 AM - 10:00 AM",
+  "10:00 AM - 11:00 AM",
+  "11:00 AM - 12:00 PM",
+  "01:00 PM - 02:00 PM",
+  "02:00 PM - 03:00 PM",
+  "04:00 PM - 05:00 PM",
+];
+
+function clean(v: string): string {
+  return v.replace(/[<>]/g, "");
+}
+
+interface SearchableAddSelectProps {
+  value: string;
+  options: string[];
+  placeholder: string;
+  addLabel: string;
+  onSelect: (val: string) => void;
+  onAdd: (val: string) => void;
+}
+
+function SearchableAddSelect({
+  value,
+  options,
+  placeholder,
+  addLabel,
+  onSelect,
+  onAdd,
+}: SearchableAddSelectProps) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function onOutside(e: MouseEvent) {
-      if (
-        vehicleDropdownRef.current &&
-        !vehicleDropdownRef.current.contains(e.target as Node)
-      ) {
-        setVehicleDropdownOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
       }
     }
     document.addEventListener("mousedown", onOutside);
     return () => document.removeEventListener("mousedown", onOutside);
   }, []);
+
+  const trimmed = clean(query).trim();
+  const filtered = options.filter((o) =>
+    o.toLowerCase().includes(trimmed.toLowerCase())
+  );
+  const exists = options.some(
+    (o) => o.toLowerCase() === trimmed.toLowerCase()
+  );
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((p) => !p)}
+        className="mt-1.5 flex w-full items-center justify-between rounded-xl border border-yellow-300 bg-white px-3 py-2.5 text-left text-sm font-medium text-black outline-none focus:border-yellow-500"
+      >
+        <span className={value ? "truncate text-black" : "text-amber-950/60"}>
+          {value || placeholder}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-yellow-600 transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div className="z9-card-shadow absolute left-0 right-0 z-50 mt-1 overflow-hidden rounded-xl border-2 border-yellow-400 bg-white">
+          <div className="flex items-center gap-2 border-b border-yellow-200 bg-yellow-50/70 px-3 py-2">
+            <Search className="h-3.5 w-3.5 text-yellow-600" />
+            <input
+              type="text"
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(clean(e.target.value))}
+              placeholder="Search or type new..."
+              className="w-full bg-transparent text-sm outline-none"
+            />
+          </div>
+          <div className="max-h-40 overflow-y-auto py-1">
+            {filtered.map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => {
+                  onSelect(opt);
+                  setQuery("");
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs font-semibold hover:bg-yellow-50 ${
+                  opt === value ? "bg-yellow-100" : ""
+                }`}
+              >
+                <span className="truncate">{opt}</span>
+                {opt === value && (
+                  <Check className="h-3.5 w-3.5 shrink-0 text-yellow-700" />
+                )}
+              </button>
+            ))}
+          </div>
+          {trimmed && !exists && (
+            <div className="border-t border-yellow-200 bg-yellow-50 p-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onAdd(trimmed);
+                  onSelect(trimmed);
+                  setQuery("");
+                  setOpen(false);
+                }}
+                className="flex w-full items-center gap-1.5 rounded-lg bg-yellow-400 px-3 py-1.5 text-xs font-semibold text-black hover:bg-yellow-500"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                {addLabel}: &ldquo;{trimmed}&rdquo;
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function AppointmentsModule() {
+  const [items, setItems] = useState<AppointmentItem[]>(INITIAL_APPOINTMENTS);
+  const [customerOptions, setCustomerOptions] =
+    useState<string[]>(INITIAL_CUSTOMERS);
+  const [vehicleOptions, setVehicleOptions] = useState<string[]>(
+    INITIAL_VEHICLE_SUGGESTIONS
+  );
+
   const [view, setView] = useState<"calendar" | "list">("calendar");
   const [typeFilter, setTypeFilter] = useState<"ALL" | BookingType>("ALL");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -117,13 +257,21 @@ export function AppointmentsModule() {
   const [search, setSearch] = useState("");
   const [showBookModal, setShowBookModal] = useState(false);
 
-  const [customer, setCustomer] = useState("");
-  const [phone, setPhone] = useState("");
-  const [vehicle, setVehicle] = useState("");
-  const [day, setDay] = useState("13");
-  const [time, setTime] = useState("11:30 AM");
+  // Modal Form State
   const [bookingType, setBookingType] = useState<BookingType>("RJC");
-  const [pickup, setPickup] = useState(true);
+  const [customer, setCustomer] = useState("");
+  const [vehicle, setVehicle] = useState("");
+  const [dateStr, setDateStr] = useState("2026-12-13");
+  const [timeSlot, setTimeSlot] = useState("09:00 AM - 10:00 AM");
+  const [bookingStatus, setBookingStatus] =
+    useState<BookingStatus>("Scheduled");
+  const [bookedBy, setBookedBy] = useState("Workshop Admin (You)");
+  const [source, setSource] = useState("");
+  const [duration, setDuration] = useState<"30m" | "45m" | "1h" | "2h">("1h");
+  const [customSlotMode, setCustomSlotMode] = useState(false);
+  const [note, setNote] = useState("");
+  const [pickup, setPickup] = useState(false);
+  const [drop, setDrop] = useState(false);
 
   const filtered = items.filter((a) => {
     if (typeFilter !== "ALL" && a.type !== typeFilter) return false;
@@ -146,7 +294,8 @@ export function AppointmentsModule() {
     setItems((prev) =>
       prev.map((a) => {
         if (a.id !== id) return a;
-        const next = STATUS_FLOW[(STATUS_FLOW.indexOf(a.status) + 1) % STATUS_FLOW.length];
+        const next =
+          STATUS_FLOW[(STATUS_FLOW.indexOf(a.status) + 1) % STATUS_FLOW.length];
         return { ...a, status: next };
       })
     );
@@ -155,24 +304,35 @@ export function AppointmentsModule() {
   function handleBook(e: React.FormEvent) {
     e.preventDefault();
     if (!customer.trim() || !vehicle.trim()) return;
+    const dayNum = Number(dateStr.split("-")[2]) || 13;
+    const nameOnly = customer.split("(")[0].trim();
+    const phoneMatch = customer.match(/\(([^)]+)\)/)?.[1] || "+91 98765 43210";
+
     setItems([
       {
         id: String(Date.now()),
-        day: Math.min(31, Math.max(1, Number(day) || 13)),
-        time,
-        customer: customer.trim(),
-        phone: phone.trim() || "+91 98765 43210",
+        day: Math.min(31, Math.max(1, dayNum)),
+        time: timeSlot,
+        customer: nameOnly,
+        phone: phoneMatch,
         vehicle: vehicle.trim(),
         type: bookingType,
         pickup,
-        status: "Scheduled",
+        drop,
+        status: bookingStatus,
+        bookedBy,
+        source: source.trim(),
+        note: note.trim(),
       },
       ...items,
     ]);
     setShowBookModal(false);
     setCustomer("");
-    setPhone("");
     setVehicle("");
+    setSource("");
+    setNote("");
+    setPickup(false);
+    setDrop(false);
   }
 
   const daysInDec = Array.from({ length: 31 }, (_, i) => i + 1);
@@ -197,7 +357,9 @@ export function AppointmentsModule() {
               type="button"
               onClick={() => setView("calendar")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                view === "calendar" ? "bg-white text-black shadow-2xs" : "text-amber-950"
+                view === "calendar"
+                  ? "bg-white text-black shadow-2xs"
+                  : "text-amber-950"
               }`}
             >
               <Calendar className="h-3.5 w-3.5" /> Calendar View
@@ -206,7 +368,9 @@ export function AppointmentsModule() {
               type="button"
               onClick={() => setView("list")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                view === "list" ? "bg-white text-black shadow-2xs" : "text-amber-950"
+                view === "list"
+                  ? "bg-white text-black shadow-2xs"
+                  : "text-amber-950"
               }`}
             >
               <List className="h-3.5 w-3.5" /> List View
@@ -229,13 +393,22 @@ export function AppointmentsModule() {
           { label: "Pending Confirmations", val: pendingCount, icon: Clock },
           { label: "In-Progress Vehicles", val: inProgressCount, icon: Wrench },
           { label: "Today's Pickups", val: pickupsCount, icon: Truck },
-          { label: "Completed / Converted", val: completedCount, icon: CalendarCheck },
+          {
+            label: "Completed / Converted",
+            val: completedCount,
+            icon: CalendarCheck,
+          },
         ].map((k) => {
           const Icon = k.icon;
           return (
-            <div key={k.label} className="z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-4">
+            <div
+              key={k.label}
+              className="z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-4"
+            >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-amber-950">{k.label}</span>
+                <span className="text-xs font-semibold text-amber-950">
+                  {k.label}
+                </span>
                 <Icon className="h-4 w-4 text-yellow-600" />
               </div>
               <p className="mt-2 text-2xl font-bold text-black">{k.val}</p>
@@ -248,15 +421,23 @@ export function AppointmentsModule() {
       <div className="inline-flex flex-wrap gap-1.5 rounded-xl border border-yellow-300 bg-yellow-50 p-1">
         {[
           { id: "ALL" as const, label: `All Bookings (${items.length})` },
-          { id: "RJC" as const, label: `RJC (Mechanical) (${items.filter((i) => i.type === "RJC").length})` },
-          { id: "AJC" as const, label: `AJC (Accidental) (${items.filter((i) => i.type === "AJC").length})` },
+          {
+            id: "RJC" as const,
+            label: `RJC (Mechanical) (${items.filter((i) => i.type === "RJC").length})`,
+          },
+          {
+            id: "AJC" as const,
+            label: `AJC (Accidental) (${items.filter((i) => i.type === "AJC").length})`,
+          },
         ].map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTypeFilter(t.id)}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
-              typeFilter === t.id ? "bg-white text-black shadow-2xs" : "text-amber-950"
+              typeFilter === t.id
+                ? "bg-white text-black shadow-2xs"
+                : "text-amber-950"
             }`}
           >
             {t.label}
@@ -282,14 +463,18 @@ export function AppointmentsModule() {
         >
           <option value="ALL">All Active Status</option>
           {STATUS_FLOW.map((s) => (
-            <option key={s} value={s}>{s}</option>
+            <option key={s} value={s}>
+              {s}
+            </option>
           ))}
         </select>
         <button
           type="button"
           onClick={() => setPickupOnly((p) => !p)}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold ${
-            pickupOnly ? "border-yellow-500 bg-yellow-400 text-black" : "border-yellow-300 bg-white text-black"
+            pickupOnly
+              ? "border-yellow-500 bg-yellow-400 text-black"
+              : "border-yellow-300 bg-white text-black"
           }`}
         >
           <Truck className="h-3.5 w-3.5" /> Pickup Only
@@ -300,7 +485,9 @@ export function AppointmentsModule() {
       {view === "calendar" ? (
         <div className="z9-card-shadow overflow-hidden rounded-2xl border border-yellow-300 bg-white">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-yellow-200 px-5 py-3.5">
-            <span className="text-base font-bold text-black">December 2026</span>
+            <span className="text-base font-bold text-black">
+              December 2026
+            </span>
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-amber-950">
               <span>• Scheduled</span>
               <span>• Confirmed</span>
@@ -310,17 +497,29 @@ export function AppointmentsModule() {
           </div>
           <div className="grid grid-cols-7 border-b border-yellow-200 bg-yellow-50 text-center text-xs font-bold uppercase text-amber-950">
             {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((d) => (
-              <div key={d} className="py-2">{d}</div>
+              <div key={d} className="py-2">
+                {d}
+              </div>
             ))}
           </div>
           <div className="grid grid-cols-7 divide-x divide-y divide-yellow-200">
-            <div className="min-h-[84px] bg-yellow-50/30 p-2 text-xs text-amber-950/50">29</div>
-            <div className="min-h-[84px] bg-yellow-50/30 p-2 text-xs text-amber-950/50">30</div>
+            <div className="min-h-[84px] bg-yellow-50/30 p-2 text-xs text-amber-950/50">
+              29
+            </div>
+            <div className="min-h-[84px] bg-yellow-50/30 p-2 text-xs text-amber-950/50">
+              30
+            </div>
             {daysInDec.map((d) => {
               const dayBookings = filtered.filter((b) => b.day === d);
               return (
                 <div key={d} className="min-h-[84px] p-1.5 sm:p-2">
-                  <span className={`text-xs font-bold ${d === 13 ? "inline-flex h-5 w-5 items-center justify-center rounded-full bg-yellow-400 text-black" : "text-black"}`}>
+                  <span
+                    className={`text-xs font-bold ${
+                      d === 13
+                        ? "inline-flex h-5 w-5 items-center justify-center rounded-full bg-yellow-400 text-black"
+                        : "text-black"
+                    }`}
+                  >
                     {d}
                   </span>
                   <div className="mt-1 space-y-1">
@@ -332,7 +531,7 @@ export function AppointmentsModule() {
                         className="block w-full truncate rounded-md bg-yellow-400 px-1.5 py-0.5 text-left text-[11px] font-bold text-black hover:bg-yellow-500"
                         title={`${b.time} ${b.customer} (${b.status}) — click to advance`}
                       >
-                        {b.time} • {b.customer}
+                        {b.time.split("-")[0].trim()} • {b.customer}
                       </button>
                     ))}
                   </div>
@@ -353,7 +552,12 @@ export function AppointmentsModule() {
                   Dec {a.day}, {a.time} — {a.customer} ({a.type})
                 </p>
                 <p className="text-xs font-medium text-amber-950">
-                  {a.vehicle} • {a.pickup ? "Doorstep Pickup & Drop" : "Walk-in"}
+                  {a.vehicle} •{" "}
+                  {a.pickup || a.drop
+                    ? `Doorstep ${a.pickup ? "Pickup" : ""}${
+                        a.pickup && a.drop ? " & " : ""
+                      }${a.drop ? "Drop" : ""}`
+                    : "Walk-in"}
                 </p>
               </div>
               <button
@@ -368,113 +572,299 @@ export function AppointmentsModule() {
         </div>
       )}
 
-      {/* BOOK APPOINTMENT MODAL */}
+      {/* BOOK CUSTOMER APPOINTMENT MODAL (Matching Reference Screenshots) */}
       {showBookModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border-2 border-yellow-400 bg-white p-6">
-            <div className="flex items-center justify-between border-b border-yellow-200 pb-3">
-              <h3 className="text-base font-bold text-black">New Appointment Booking</h3>
-              <button type="button" onClick={() => setShowBookModal(false)} className="rounded-lg border border-yellow-300 p-1">
+          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-2 border-yellow-400 bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between border-b border-yellow-200 pb-3">
+              <div>
+                <h3 className="flex items-center gap-2 text-lg font-bold text-black">
+                  <CalendarCheck className="h-5 w-5 text-yellow-600" />
+                  Book Customer Appointment
+                </h3>
+                <p className="text-xs text-amber-950">
+                  Schedule vehicle service, inspections, and doorstep pickup &amp; drop.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowBookModal(false)}
+                className="rounded-lg border border-yellow-300 p-1.5 hover:bg-yellow-50"
+              >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleBook} className="mt-4 space-y-3">
-              <input required value={customer} onChange={(e) => setCustomer(e.target.value)} placeholder="Customer Name *" className="w-full rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone / WhatsApp" className="w-full rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
-              {/* Searchable Creatable Vehicle Dropdown */}
-              <div ref={vehicleDropdownRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setVehicleDropdownOpen((p) => !p)}
-                  className="flex w-full items-center justify-between rounded-xl border border-yellow-300 bg-white px-3 py-2 text-left text-sm font-medium text-black outline-none focus:border-yellow-500"
-                >
-                  <span className={vehicle ? "text-black" : "text-amber-950/60"}>
-                    {vehicle || "Select or add vehicle *"}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-yellow-600 transition-transform ${
-                      vehicleDropdownOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
 
-                {vehicleDropdownOpen && (
-                  <div className="z9-card-shadow absolute left-0 right-0 z-50 mt-1 overflow-hidden rounded-xl border-2 border-yellow-400 bg-white">
-                    <div className="flex items-center gap-2 border-b border-yellow-200 bg-yellow-50/70 px-3 py-2">
-                      <Search className="h-3.5 w-3.5 text-yellow-600" />
-                      <input
-                        type="text"
-                        autoFocus
-                        value={vehicleQuery}
-                        onChange={(e) => setVehicleQuery(e.target.value.replace(/[<>]/g, ""))}
-                        placeholder="Search vehicle or type new..."
-                        className="w-full bg-transparent text-sm outline-none"
-                      />
-                    </div>
-                    <div className="max-h-40 overflow-y-auto py-1">
-                      {vehicleOptions
-                        .filter((opt) =>
-                          opt.toLowerCase().includes(vehicleQuery.trim().toLowerCase())
-                        )
-                        .map((opt) => (
-                          <button
-                            key={opt}
-                            type="button"
-                            onClick={() => {
-                              setVehicle(opt);
-                              setVehicleQuery("");
-                              setVehicleDropdownOpen(false);
-                            }}
-                            className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs font-semibold hover:bg-yellow-50 ${
-                              opt === vehicle ? "bg-yellow-100" : ""
-                            }`}
-                          >
-                            <span>{opt}</span>
-                            {opt === vehicle && <Check className="h-3.5 w-3.5 text-yellow-700" />}
-                          </button>
-                        ))}
-                    </div>
-                    {vehicleQuery.trim() &&
-                      !vehicleOptions.some(
-                        (o) => o.toLowerCase() === vehicleQuery.trim().toLowerCase()
-                      ) && (
-                        <div className="border-t border-yellow-200 bg-yellow-50 p-1.5">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const val = vehicleQuery.trim();
-                              setVehicleOptions((prev) => [val, ...prev]);
-                              setVehicle(val);
-                              setVehicleQuery("");
-                              setVehicleDropdownOpen(false);
-                            }}
-                            className="flex w-full items-center gap-1.5 rounded-lg bg-yellow-400 px-3 py-1.5 text-xs font-semibold text-black hover:bg-yellow-500"
-                          >
-                            <Plus className="h-3.5 w-3.5" />
-                            + Add new vehicle: &ldquo;{vehicleQuery.trim()}&rdquo;
-                          </button>
-                        </div>
-                      )}
+            <form onSubmit={handleBook} className="mt-4 space-y-4">
+              {/* Job Card Type */}
+              <div>
+                <label className="flex items-center gap-1.5 text-xs font-bold text-black">
+                  <Wrench className="h-3.5 w-3.5 text-yellow-600" />
+                  Job Card Type *
+                </label>
+                <div className="mt-2 flex flex-wrap gap-5">
+                  <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-black">
+                    <input
+                      type="radio"
+                      name="bookingType"
+                      checked={bookingType === "RJC"}
+                      onChange={() => setBookingType("RJC")}
+                      className="accent-yellow-500"
+                    />
+                    RJC (Mechanical Work)
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-black">
+                    <input
+                      type="radio"
+                      name="bookingType"
+                      checked={bookingType === "AJC"}
+                      onChange={() => setBookingType("AJC")}
+                      className="accent-yellow-500"
+                    />
+                    AJC (Accidental Work)
+                  </label>
+                </div>
+              </div>
+
+              {/* Select / Add Customer & Vehicle */}
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-black">
+                    <User className="h-3.5 w-3.5 text-yellow-600" />
+                    Select / Add Customer *
+                  </label>
+                  <SearchableAddSelect
+                    value={customer}
+                    options={customerOptions}
+                    placeholder="Select Or Search Customer..."
+                    addLabel="+ Add new customer"
+                    onSelect={setCustomer}
+                    onAdd={(val) =>
+                      setCustomerOptions((prev) =>
+                        prev.includes(val) ? prev : [val, ...prev]
+                      )
+                    }
+                  />
+                </div>
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-black">
+                    <Truck className="h-3.5 w-3.5 text-yellow-600" />
+                    Select / Add Vehicle *
+                  </label>
+                  <SearchableAddSelect
+                    value={vehicle}
+                    options={vehicleOptions}
+                    placeholder="Select Or Search Vehicle..."
+                    addLabel="+ Add new vehicle"
+                    onSelect={setVehicle}
+                    onAdd={(val) =>
+                      setVehicleOptions((prev) =>
+                        prev.includes(val) ? prev : [val, ...prev]
+                      )
+                    }
+                  />
+                </div>
+              </div>
+
+              {/* Date, Time Slot, Status */}
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="block text-xs font-bold text-black">
+                    Date *
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={dateStr}
+                    onChange={(e) => setDateStr(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-black">
+                    Time Slot *
+                  </label>
+                  <select
+                    value={timeSlot}
+                    onChange={(e) => setTimeSlot(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-yellow-300 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-yellow-500"
+                  >
+                    {TIME_SLOTS.map((s) => (
+                      <option key={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-black">
+                    Status
+                  </label>
+                  <select
+                    value={bookingStatus}
+                    onChange={(e) =>
+                      setBookingStatus(e.target.value as BookingStatus)
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-yellow-300 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-yellow-500"
+                  >
+                    {STATUS_FLOW.map((s) => (
+                      <option key={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Booked By & Source of Lead */}
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-bold text-black">
+                    Booked By (CRM / Staff)
+                  </label>
+                  <select
+                    value={bookedBy}
+                    onChange={(e) => setBookedBy(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-yellow-300 bg-white px-3 py-2.5 text-sm font-medium outline-none focus:border-yellow-500"
+                  >
+                    <option>Workshop Admin (You)</option>
+                    <option>Vikram S.</option>
+                    <option>Imran K.</option>
+                    <option>Suresh P.</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-black">
+                    Source of Lead (Optional)
+                  </label>
+                  <input
+                    value={source}
+                    onChange={(e) => setSource(clean(e.target.value))}
+                    placeholder="e.g. Walk-in, Instagram, Justdial, Referral..."
+                    className="mt-1.5 w-full rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500"
+                  />
+                </div>
+              </div>
+
+              {/* Appointment Slot Time Picker */}
+              <div className="rounded-xl border border-yellow-300 bg-yellow-50/50 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-black">
+                    <Clock className="h-3.5 w-3.5 text-yellow-600" />
+                    Appointment Slot Time (Scroll or Pick 24-Hour Custom)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setCustomSlotMode((p) => !p)}
+                    className="rounded-lg border border-yellow-300 bg-white px-2.5 py-1 text-xs font-semibold text-black hover:bg-yellow-100"
+                  >
+                    {customSlotMode ? "Preset Slots" : "+ Custom 24h Slot"}
+                  </button>
+                </div>
+
+                <div className="mt-2.5 flex items-center gap-2 text-xs">
+                  <span className="font-semibold text-amber-950">Duration:</span>
+                  {(["30m", "45m", "1h", "2h"] as const).map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => setDuration(d)}
+                      className={`rounded-lg px-2.5 py-1 font-bold ${
+                        duration === d
+                          ? "bg-yellow-400 text-black"
+                          : "border border-yellow-200 bg-white text-black"
+                      }`}
+                    >
+                      {d}
+                    </button>
+                  ))}
+                </div>
+
+                {customSlotMode ? (
+                  <input
+                    value={timeSlot}
+                    onChange={(e) => setTimeSlot(clean(e.target.value))}
+                    placeholder="e.g. 14:30 - 15:30"
+                    className="mt-3 w-full rounded-xl border border-yellow-300 bg-white px-3 py-2 text-sm outline-none focus:border-yellow-500"
+                  />
+                ) : (
+                  <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                    {TIME_SLOTS.map((slot) => (
+                      <button
+                        key={slot}
+                        type="button"
+                        onClick={() => setTimeSlot(slot)}
+                        className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                          timeSlot === slot
+                            ? "border-yellow-500 bg-yellow-400 font-bold text-black shadow-xs"
+                            : "border-yellow-300 bg-white text-black hover:bg-yellow-100"
+                        }`}
+                      >
+                        <Clock className="h-3.5 w-3.5" />
+                        {slot}
+                      </button>
+                    ))}
                   </div>
                 )}
+
+                <p className="mt-2 text-xs font-semibold text-amber-950">
+                  Selected Slot: <strong className="text-black">{timeSlot}</strong> ({duration})
+                </p>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <input type="number" min={1} max={31} value={day} onChange={(e) => setDay(e.target.value)} placeholder="Dec Day (1-31)" className="rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
-                <input value={time} onChange={(e) => setTime(e.target.value)} placeholder="Time (e.g. 11:30 AM)" className="rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500" />
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <select value={bookingType} onChange={(e) => setBookingType(e.target.value as BookingType)} className="rounded-xl border border-yellow-300 px-3 py-2 text-xs font-semibold">
-                  <option value="RJC">RJC (Mechanical)</option>
-                  <option value="AJC">AJC (Accidental)</option>
-                </select>
-                <label className="flex items-center gap-2 text-xs font-semibold text-black">
-                  <input type="checkbox" checked={pickup} onChange={(e) => setPickup(e.target.checked)} className="accent-yellow-500" />
-                  Doorstep Pickup
+
+              {/* Customer Complaint / Note */}
+              <div>
+                <label className="block text-xs font-bold text-black">
+                  Customer Complaint / Note (Optional)
                 </label>
+                <textarea
+                  rows={2}
+                  value={note}
+                  onChange={(e) => setNote(clean(e.target.value))}
+                  placeholder="e.g. Periodic maintenance, brake noise check, washing"
+                  className="mt-1.5 w-full rounded-xl border border-yellow-300 px-3 py-2 text-sm outline-none focus:border-yellow-500"
+                />
               </div>
-              <button type="submit" className="w-full rounded-xl bg-yellow-400 py-2.5 text-sm font-bold text-black hover:bg-yellow-500">
-                Confirm Booking
-              </button>
+
+              {/* Doorstep Pickup & Drop Service */}
+              <div className="rounded-xl border border-yellow-300 bg-yellow-50/50 p-3.5">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-black">
+                  <Send className="h-3.5 w-3.5 text-yellow-600" />
+                  Doorstep Pickup &amp; Drop Service
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-6 text-xs font-semibold text-black">
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={pickup}
+                      onChange={(e) => setPickup(e.target.checked)}
+                      className="accent-yellow-500"
+                    />
+                    Vehicle Pickup Required
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={drop}
+                      onChange={(e) => setDrop(e.target.checked)}
+                      className="accent-yellow-500"
+                    />
+                    Vehicle Drop Required
+                  </label>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowBookModal(false)}
+                  className="rounded-xl border border-yellow-300 bg-white px-5 py-2.5 text-xs font-semibold text-black"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-xl bg-yellow-400 px-6 py-2.5 text-sm font-bold text-black shadow-[0_0_18px_rgba(245,197,24,0.45)] hover:bg-yellow-500"
+                >
+                  Confirm Booking
+                </button>
+              </div>
             </form>
           </div>
         </div>
