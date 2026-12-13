@@ -4,8 +4,6 @@ import React, { useState } from "react";
 import {
   Activity,
   BellRing,
-  CalendarCheck,
-  Car,
   Check,
   ClipboardCheck,
   Download,
@@ -18,6 +16,8 @@ import {
   Wallet,
   Wrench,
 } from "lucide-react";
+export { VehiclesModule as VehiclesView } from "./VehiclesModule";
+export { AppointmentsModule as AppointmentsView } from "./AppointmentsModule";
 
 const cardCls =
   "z9-card-shadow rounded-2xl border border-yellow-300 bg-white p-5 sm:p-6";
@@ -233,12 +233,41 @@ export function TestDrivesView() {
   ]);
   const [reg, setReg] = useState("");
   const [driver, setDriver] = useState("Vikram S.");
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const results = ["Road Test Started", "Smooth — No Noise", "Clutch Bite Check", "Completed"];
 
   function addLog(e: React.FormEvent) {
     e.preventDefault();
-    if (!reg.trim()) return;
-    setLogs([{ reg: reg.toUpperCase(), driver, odoOut: "18,400 km", odoIn: "In Progress", result: "Road Test Started" }, ...logs]);
+    const cleanReg = reg.replace(/[<>]/g, "").trim().toUpperCase();
+    const cleanDriver = driver.replace(/[<>]/g, "").trim();
+    if (!cleanReg || !cleanDriver) return;
+    setLogs([
+      {
+        reg: cleanReg,
+        driver: cleanDriver,
+        odoOut: "18,400 km",
+        odoIn: "In Progress",
+        result: "Road Test Started",
+      },
+      ...logs,
+    ]);
     setReg("");
+    setNotice(`Test drive logged for ${cleanReg} with ${cleanDriver}.`);
+  }
+
+  function cycleResult(idx: number) {
+    setLogs((prev) =>
+      prev.map((l, i) => {
+        if (i !== idx) return l;
+        const next = results[(results.indexOf(l.result) + 1) % results.length];
+        return {
+          ...l,
+          result: next,
+          odoIn: next === "Completed" || next === "Smooth — No Noise" ? "18,412 km" : "In Progress",
+        };
+      })
+    );
   }
 
   return (
@@ -247,85 +276,45 @@ export function TestDrivesView() {
         <Gauge className="h-5 w-5 text-yellow-600" />
         Road Test &amp; Test Drive Log
       </h2>
+      <p className="text-sm text-amber-950">
+        Log technician road tests and click any status pill to update road-test completion.
+      </p>
       <form onSubmit={addLog} className="mt-4 flex flex-wrap gap-2.5">
-        <input value={reg} onChange={(e) => setReg(e.target.value)} placeholder="Vehicle Reg" className={inputCls} />
-        <input value={driver} onChange={(e) => setDriver(e.target.value)} placeholder="Driver / Technician" className={inputCls} />
-        <button type="submit" className={btnGoldCls}><Plus className="h-4 w-4" /> Log Test Drive</button>
+        <input
+          required
+          value={reg}
+          onChange={(e) => setReg(e.target.value)}
+          placeholder="Vehicle Reg *"
+          className={inputCls}
+        />
+        <input
+          required
+          value={driver}
+          onChange={(e) => setDriver(e.target.value)}
+          placeholder="Driver / Technician *"
+          className={inputCls}
+        />
+        <button type="submit" className={btnGoldCls}>
+          <Plus className="h-4 w-4" /> Log Test Drive
+        </button>
       </form>
+      {notice && (
+        <div className="mt-3 rounded-xl border border-yellow-400 bg-yellow-100 px-3.5 py-2 text-xs font-semibold text-black">
+          {notice}
+        </div>
+      )}
       <div className="mt-4 space-y-2.5">
         {logs.map((l, i) => (
           <div key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-yellow-200 bg-yellow-50/40 px-4 py-3 text-xs">
             <div><strong className="text-sm text-black">{l.reg}</strong> • Driver: {l.driver}</div>
             <div className="font-semibold text-amber-950">Out: {l.odoOut} → In: {l.odoIn}</div>
-            <span className="rounded-full bg-yellow-400 px-3 py-1 font-semibold text-black">{l.result}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* 4. APPOINTMENTS */
-export function AppointmentsView() {
-  const [items, setItems] = useState([
-    { time: "10:30 AM", customer: "Sneha Iyer", vehicle: "Honda City • KA-03-MM-2211", mode: "Pickup & Drop", status: "Confirmed" },
-    { time: "01:00 PM", customer: "Dev Patel", vehicle: "Kia Seltos • KA-05-JK-8841", mode: "Walk-in", status: "Pending" },
-    { time: "04:15 PM", customer: "Neha Verma", vehicle: "MG ZS EV • KA-01-EV-3009", mode: "Pickup & Drop", status: "Confirmed" },
-  ]);
-
-  function toggleStatus(idx: number) {
-    setItems((prev) =>
-      prev.map((a, i) => (i === idx ? { ...a, status: a.status === "Confirmed" ? "Arrived" : "Confirmed" } : a))
-    );
-  }
-
-  return (
-    <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
-        <CalendarCheck className="h-5 w-5 text-yellow-600" />
-        Appointments &amp; Pickup-Drop Schedule
-      </h2>
-      <div className="mt-4 space-y-3">
-        {items.map((a, idx) => (
-          <div key={idx} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-yellow-300 bg-white px-4 py-3">
-            <div>
-              <p className="text-sm font-semibold text-black">{a.time} — {a.customer}</p>
-              <p className="text-sm text-amber-950">{a.vehicle} • {a.mode}</p>
-            </div>
-            <button type="button" onClick={() => toggleStatus(idx)} className={btnGoldCls}>
-              {a.status}
+            <button
+              type="button"
+              onClick={() => cycleResult(i)}
+              className="rounded-full bg-yellow-400 px-3 py-1 font-semibold text-black hover:bg-yellow-500"
+            >
+              {l.result}
             </button>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* 5. VEHICLES DIRECTORY */
-export function VehiclesView() {
-  const vehicles = [
-    { reg: "KA-01-MN-4421", model: "Hyundai Creta SX", fuel: "Diesel", odo: "42,500 km", owner: "Arjun Mehta" },
-    { reg: "MH-12-EV-9012", model: "Tata Nexon EV Max", fuel: "Electric", odo: "19,200 km", owner: "Priya Nair" },
-    { reg: "DL-04-AB-1189", model: "Royal Enfield Classic 350", fuel: "Petrol", odo: "14,800 km", owner: "Rohan Sharma" },
-    { reg: "TN-09-CD-7740", model: "Maruti Suzuki Swift", fuel: "Petrol", odo: "61,200 km", owner: "Karthik R." },
-  ];
-  return (
-    <div className={cardCls}>
-      <h2 className="flex items-center gap-2 text-lg font-bold text-black">
-        <Car className="h-5 w-5 text-yellow-600" />
-        Registered Vehicle Directory
-      </h2>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {vehicles.map((v) => (
-          <div key={v.reg} className="rounded-2xl border border-yellow-300 bg-yellow-50/40 p-4">
-            <span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-[11px] font-semibold text-black">{v.fuel}</span>
-            <p className="mt-2.5 text-sm font-bold text-black">{v.reg}</p>
-            <p className="text-xs font-bold text-amber-950">{v.model}</p>
-            <div className="mt-3 border-t border-yellow-200 pt-2 text-sm font-semibold text-black">
-              <p>Owner: {v.owner}</p>
-              <p>Odo: {v.odo}</p>
-            </div>
           </div>
         ))}
       </div>
