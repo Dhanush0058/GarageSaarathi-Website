@@ -34,6 +34,20 @@ import {
   JobCardBuilder,
   type BuiltJobCard,
 } from "@/components/JobCardBuilder";
+import {
+  AppointmentsView,
+  ExitPassView,
+  GstBillingView,
+  InspectionsView,
+  LoansView,
+  MediaGalleryView,
+  PaymentsView,
+  ServiceMonitoringView,
+  ServicesCatalogView,
+  TestDrivesView,
+  VehiclesView,
+  WhatsAppAlertsView,
+} from "@/components/PlatformModules";
 
 type JobStatus =
   | "Queued"
@@ -688,39 +702,19 @@ export default function PlatformPage() {
             </section>
           )}
 
-          {/* OTHER WORKSHOP & FINANCE MODULES */}
-          {activeTab !== "dashboard" &&
-            activeTab !== "jobs" &&
-            activeTab !== "inventory" &&
-            activeTab !== "build-job" && (
-              <section className="z9-card-shadow rounded-2xl border-2 border-yellow-400 bg-white p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <span className="inline-block rounded-full border border-yellow-400 bg-yellow-100 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-black">
-                      Z9 Module Active
-                    </span>
-                    <h2 className="mt-2 text-xl font-black tracking-tight text-black">
-                      {
-                        allMobileTabs.find((t) => t.key === activeTab)
-                          ?.label
-                      }
-                    </h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("build-job")}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-xs font-extrabold text-black shadow-[0_0_16px_rgba(245,197,24,0.45)] hover:bg-yellow-500"
-                  >
-                    <Plus className="h-4 w-4" />
-                    Open Job Card Workspace
-                  </button>
-                </div>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-amber-950">
-                  Manage {allMobileTabs.find((t) => t.key === activeTab)?.label.toLowerCase()} for{" "}
-                  <strong>{branch}</strong> with encrypted workshop isolation, real-time bay updates, and instant GST/CA export support.
-                </p>
-              </section>
-            )}
+          {/* DEDICATED INTERACTIVE VIEWS FOR EVERY SIDEBAR MODULE */}
+          {activeTab === "monitoring" && <ServiceMonitoringView />}
+          {activeTab === "exit-pass" && <ExitPassView />}
+          {activeTab === "test-drives" && <TestDrivesView />}
+          {activeTab === "appointments" && <AppointmentsView />}
+          {activeTab === "vehicles" && <VehiclesView />}
+          {activeTab === "inspections" && <InspectionsView />}
+          {activeTab === "services" && <ServicesCatalogView />}
+          {activeTab === "gallery" && <MediaGalleryView />}
+          {activeTab === "payments" && <PaymentsView />}
+          {activeTab === "loans" && <LoansView />}
+          {activeTab === "billing" && <GstBillingView />}
+          {activeTab === "alerts" && <WhatsAppAlertsView />}
         </main>
       </div>
     </div>
