@@ -137,12 +137,12 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
             <h2 className="text-xl font-bold tracking-tight text-black">
               Job Card Workspace
             </h2>
-            <p className="text-xs font-medium text-amber-950">
+            <p className="text-sm font-medium text-amber-950">
               Create customers, register vehicles, log complaints, and build GST job cards.
             </p>
           </div>
         </div>
-        <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3.5 py-1 text-xs font-semibold text-black shadow-[0_0_16px_rgba(245,197,24,0.35)]">
+        <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3.5 py-1 text-sm font-semibold text-black shadow-[0_0_16px_rgba(245,197,24,0.35)]">
           Series: General (Z9-0011)
         </span>
       </div>
@@ -154,7 +154,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
       >
         <div className="border-b border-yellow-200 pb-4">
           <h3 className="text-base font-bold text-black">Build Job Card</h3>
-          <p className="mt-0.5 text-xs text-amber-950">
+          <p className="mt-0.5 text-sm text-amber-950">
             Complete the 3-step workflow below to assign a mechanic and generate a live bay order.
           </p>
         </div>
@@ -210,7 +210,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Customer Name *
                 </label>
                 <input
@@ -222,7 +222,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Phone / WhatsApp *
                 </label>
                 <input
@@ -234,7 +234,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Vehicle Registration *
                 </label>
                 <input
@@ -248,7 +248,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Vehicle Make &amp; Model *
                 </label>
                 <input
@@ -263,7 +263,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Assign Mechanic
                 </label>
                 <select
@@ -278,7 +278,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Job Card Category
                 </label>
                 <select
@@ -292,7 +292,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Job Subcategory (Optional)
                 </label>
                 <input
@@ -311,14 +311,14 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                   <h4 className="text-sm font-bold text-black">
                     Customer Complaints &amp; Solutions
                   </h4>
-                  <p className="text-xs text-amber-950">
+                  <p className="text-sm text-amber-950">
                     1. Complaint → 2. Solution / Action
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={addBlankComplaint}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-yellow-400 bg-white px-3 py-1.5 text-xs font-semibold text-black transition hover:bg-yellow-100"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-yellow-400 bg-white px-3 py-1.5 text-sm font-semibold text-black transition hover:bg-yellow-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add Row
@@ -358,7 +358,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                           setComplaints(next);
                         }}
                         placeholder="Customer complaint"
-                        className="rounded-lg border border-yellow-200 px-3 py-1.5 text-xs font-semibold text-black outline-none focus:border-yellow-500 sm:col-span-5"
+                        className="rounded-lg border border-yellow-200 px-3 py-1.5 text-sm font-semibold text-black outline-none focus:border-yellow-500 sm:col-span-5"
                       />
                       <input
                         value={c.solution}
@@ -368,7 +368,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                           setComplaints(next);
                         }}
                         placeholder="Recommended solution"
-                        className="rounded-lg border border-yellow-200 px-3 py-1.5 text-xs font-semibold text-black outline-none focus:border-yellow-500 sm:col-span-5"
+                        className="rounded-lg border border-yellow-200 px-3 py-1.5 text-sm font-semibold text-black outline-none focus:border-yellow-500 sm:col-span-5"
                       />
                       <button
                         type="button"
@@ -425,7 +425,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
               <button
                 type="button"
                 onClick={addServiceRow}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-xs font-semibold text-black transition hover:bg-yellow-500 sm:col-span-2"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-sm font-semibold text-black transition hover:bg-yellow-500 sm:col-span-2"
               >
                 <Plus className="h-4 w-4" />
                 Add
@@ -502,7 +502,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Odometer Reading (km)
                 </label>
                 <input
@@ -513,7 +513,7 @@ export function JobCardBuilder({ onBack, onCreate }: JobCardBuilderProps) {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-black">
+                <label className="block text-sm font-semibold text-black">
                   Technician Notes
                 </label>
                 <input

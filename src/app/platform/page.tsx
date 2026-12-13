@@ -310,7 +310,7 @@ export default function PlatformPage() {
             <button
               type="button"
               onClick={() => setWorkshopOpen((p) => !p)}
-              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-amber-950 hover:bg-yellow-50"
+              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2.5 text-sm font-medium uppercase tracking-wider text-amber-950 hover:bg-yellow-50"
             >
               <span className="flex items-center gap-2">
                 <Wrench className="h-3.5 w-3.5 text-yellow-600" />
@@ -335,7 +335,7 @@ export default function PlatformPage() {
                       key={item.key}
                       type="button"
                       onClick={() => setActiveTab(item.key)}
-                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                         active
                           ? "bg-yellow-400 font-semibold text-black shadow-[0_0_14px_rgba(245,197,24,0.38)]"
                           : "text-amber-950 hover:bg-yellow-50 hover:text-black"
@@ -355,7 +355,7 @@ export default function PlatformPage() {
             <button
               type="button"
               onClick={() => setFinanceOpen((p) => !p)}
-              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-amber-950 hover:bg-yellow-50"
+              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2.5 text-sm font-medium uppercase tracking-wider text-amber-950 hover:bg-yellow-50"
             >
               <span className="flex items-center gap-2">
                 <Landmark className="h-3.5 w-3.5 text-yellow-600" />
@@ -380,7 +380,7 @@ export default function PlatformPage() {
                       key={item.key}
                       type="button"
                       onClick={() => setActiveTab(item.key)}
-                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                         active
                           ? "bg-yellow-400 font-semibold text-black shadow-[0_0_14px_rgba(245,197,24,0.38)]"
                           : "text-amber-950 hover:bg-yellow-50 hover:text-black"
@@ -399,7 +399,7 @@ export default function PlatformPage() {
         {/* Clean Back to Website link */}
         <Link
           href="/"
-          className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-yellow-400 bg-yellow-50 py-2.5 text-xs font-semibold text-black transition hover:bg-yellow-100"
+          className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-yellow-400 bg-yellow-50 py-2.5 text-sm font-semibold text-black transition hover:bg-yellow-100"
         >
           <Home className="h-3.5 w-3.5 shrink-0" />
           {!sidebarCollapsed && <span>Back to Website</span>}
@@ -443,14 +443,14 @@ export default function PlatformPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search reg no, job #, customer..."
-                  className="w-56 rounded-xl border border-yellow-300 bg-white py-2 pl-9 pr-3 text-xs font-semibold text-black outline-none transition focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200"
+                  className="w-56 rounded-xl border border-yellow-300 bg-white py-2 pl-9 pr-3 text-sm font-semibold text-black outline-none transition focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("build-job")}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-3.5 py-2 text-xs font-semibold text-black shadow-[0_0_20px_rgba(245,197,24,0.5)] transition hover:-translate-y-0.5 hover:bg-yellow-500"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-3.5 py-2 text-sm font-semibold text-black shadow-[0_0_20px_rgba(245,197,24,0.5)] transition hover:-translate-y-0.5 hover:bg-yellow-500"
               >
                 <Plus className="h-4 w-4" />
                 Build Job Card
@@ -471,7 +471,7 @@ export default function PlatformPage() {
                   Z9
                 </span>
                 <div className="leading-tight">
-                  <p className="text-xs font-semibold text-black">
+                  <p className="text-sm font-semibold text-black">
                     Workshop Admin
                   </p>
                   <p className="flex items-center gap-1 text-[10px] font-bold text-amber-950">
@@ -577,18 +577,18 @@ export default function PlatformPage() {
                   <h2 className="text-lg font-bold tracking-tight text-black">
                     Digital Job Cards
                   </h2>
-                  <p className="text-xs font-medium text-amber-950">
+                  <p className="text-sm font-medium text-amber-950">
                     Click any status pill to advance bay progress or open the 3-step Job Card Workspace.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3 py-1 text-xs font-semibold text-black">
+                  <span className="rounded-full border border-yellow-400 bg-yellow-100 px-3 py-1 text-sm font-semibold text-black">
                     {filteredJobs.length} Records
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveTab("build-job")}
-                    className="inline-flex items-center gap-1 rounded-xl bg-yellow-400 px-3.5 py-1.5 text-xs font-semibold text-black shadow-[0_0_14px_rgba(245,197,24,0.4)] hover:bg-yellow-500"
+                    className="inline-flex items-center gap-1 rounded-xl bg-yellow-400 px-3.5 py-1.5 text-sm font-semibold text-black shadow-[0_0_14px_rgba(245,197,24,0.4)] hover:bg-yellow-500"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     New Job Card
@@ -622,7 +622,7 @@ export default function PlatformPage() {
                           <p className="font-bold text-black">
                             {job.vehicleReg}
                           </p>
-                          <p className="text-xs text-amber-950">
+                          <p className="text-sm text-amber-950">
                             {job.vehicleModel}
                           </p>
                         </td>
@@ -630,11 +630,11 @@ export default function PlatformPage() {
                           <p className="font-bold text-black">
                             {job.customerName}
                           </p>
-                          <p className="text-xs text-amber-950">
+                          <p className="text-sm text-amber-950">
                             {job.customerPhone}
                           </p>
                         </td>
-                        <td className="p-3.5 text-xs font-semibold text-black">
+                        <td className="p-3.5 text-sm font-semibold text-black">
                           {job.serviceType}
                         </td>
                         <td className="p-3.5 text-xs font-bold text-amber-950">
@@ -647,7 +647,7 @@ export default function PlatformPage() {
                           <button
                             type="button"
                             onClick={() => handleAdvanceStatus(job.id)}
-                            className="rounded-full border border-yellow-500 bg-yellow-400 px-3.5 py-1 text-xs font-semibold text-black shadow-[0_0_12px_rgba(245,197,24,0.35)] transition hover:bg-yellow-500"
+                            className="rounded-full border border-yellow-500 bg-yellow-400 px-3.5 py-1 text-sm font-semibold text-black shadow-[0_0_12px_rgba(245,197,24,0.35)] transition hover:bg-yellow-500"
                           >
                             {job.status}
                           </button>
@@ -691,7 +691,7 @@ export default function PlatformPage() {
                       <p className="mt-2.5 text-sm font-semibold leading-snug text-black">
                         {part.name}
                       </p>
-                      <div className="mt-3 flex items-center justify-between border-t border-yellow-200 pt-2.5 text-xs font-semibold text-black">
+                      <div className="mt-3 flex items-center justify-between border-t border-yellow-200 pt-2.5 text-sm font-semibold text-black">
                         <span>Qty: {part.stock}</span>
                         <span>₹{part.price}</span>
                       </div>
